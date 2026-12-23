@@ -1,15 +1,16 @@
 {
-  "name": "مخطط رمضان المُطوّر",
+  "name": "مخطط رمضان — الإصدار الثاني الذكي",
   "short_name": "مخطط رمضان",
-  "description": "رفيقك اليومي للصلوات والسنن والختمة والأذكار والسبحة وحصالة الصدقة وخريطة شهر رمضان.",
-  "dir": "rtl",
+  "description": "تطبيق ويب متكامل لمتابعة العبادات، مواقيت الصلاة الأوفلاين، القفل الذكي للصلوات، أذكار مختصر النصيحة، ختمة القرآن، والصدقة.",
   "lang": "ar",
-  "start_url": "./",
+  "dir": "rtl",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#091533",
-  "theme_color": "#091533",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "categories": ["lifestyle", "productivity", "utilities"],
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -22,6 +23,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
