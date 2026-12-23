@@ -1,15 +1,15 @@
 {
-  "name": "مخطط رمضان — الإصدار الثاني الذكي",
+  "name": "مخطط رمضان الذكي — Clean Edition",
   "short_name": "مخطط رمضان",
-  "description": "تطبيق ويب متكامل لمتابعة العبادات، مواقيت الصلاة الأوفلاين، القفل الذكي للصلوات، أذكار مختصر النصيحة، ختمة القرآن، والصدقة.",
+  "description": "تطبيق خفيف وسريع لمتابعة الصلوات، المواقيت الأوفلاين، القفل الزمني، أذكار مختصر النصيحة، ختمة القرآن، والصدقة.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
+  "background_color": "#F8F9FA",
+  "theme_color": "#0F5132",
   "categories": ["lifestyle", "productivity", "utilities"],
   "icons": [
     {
