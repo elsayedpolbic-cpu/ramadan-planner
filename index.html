@@ -1349,8 +1349,98 @@
     }
     .wird-sub { font-size: 9.5px; font-weight: 700; opacity: 0.88; }
 
+
+    /* ============== V5 RICH INTERACTIVE VISUALS (MUSHAF, BEAD TASBIH, JAR) ============== */
+    .mushaf-stage {
+      display: flex;
+      justify-content: center;
+      margin: 6px 0 8px;
+    }
+    .mushaf-svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      display: block;
+    }
+    .tasbih-beads-stage {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 6px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tasbih-beads-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .tasbih-bead {
+      fill: var(--border-strong);
+      stroke: var(--surface);
+      stroke-width: 1.5;
+    }
+    .tasbih-bead.lit {
+      fill: #FACC15;
+      stroke: #B45309;
+      stroke-width: 1.5;
+    }
+    .tasbih-center-btn {
+      position: relative;
+      z-index: 2;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--surface-warm);
+      border: 2px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--royal);
+    }
+    html[data-theme="dark"] .tasbih-center-btn { color: #FACC15; }
+    .jar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px 0 10px;
+    }
+    .jar-svg {
+      width: 164px;
+      height: 174px;
+      display: block;
+    }
+    .jar-pct-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-text);
+      margin-top: 2px;
+    }
+
   </style>
-  <!-- GOOGLE_ANALYTICS_PLACEHOLDER -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQCHS8T7W0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GQCHS8T7W0');
+
+    window.addEventListener('appinstalled', () => {
+      gtag('event', 'pwa_install', {
+        event_category: 'engagement',
+        event_label: 'App Installed'
+      });
+    });
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    gtag('event', 'app_open_mode', {
+      mode: isStandalone ? 'installed_app' : 'browser'
+    });
+  </script>
 </head>
 <body>
   <div id="app-root" class="app-shell">
@@ -1497,6 +1587,34 @@
             <button type="button" class="khatma-plan-btn" data-action="set-khatma-target" data-val="5">5 ختمات</button>
           </div>
 
+          <!-- Open Mushaf SVG with Current & Previous Pages + Golden Bookmark -->
+          <div class="mushaf-stage">
+            <svg class="mushaf-svg" viewBox="0 0 320 148" fill="none" aria-label="المصحف المفتوح">
+              <!-- Outer royal-gold cover -->
+              <rect x="10" y="14" width="300" height="122" rx="10" fill="#07183D" stroke="#EAB308" stroke-width="2"/>
+              <!-- Right page (current page in RTL reading) -->
+              <path d="M160 22C185 17 240 16 298 22V126C240 120 185 121 160 128V22Z" fill="#FDF8EE" stroke="#D6C4A1" stroke-width="1.2"/>
+              <!-- Left page (previous/adjacent page) -->
+              <path d="M160 22C135 17 80 16 22 22V126C80 120 135 121 160 128V22Z" fill="#F7EFE0" stroke="#D6C4A1" stroke-width="1.2"/>
+              <!-- Inner decorative page borders -->
+              <rect x="172" y="30" width="114" height="84" rx="4" fill="none" stroke="#C59D5F" stroke-width="1" stroke-opacity="0.65"/>
+              <rect x="34" y="30" width="114" height="84" rx="4" fill="none" stroke="#C59D5F" stroke-width="1" stroke-opacity="0.55"/>
+              <!-- Subtle text lines -->
+              <g stroke="#B8A482" stroke-width="1.4" stroke-linecap="round" opacity="0.55">
+                <line x1="184" y1="45" x2="274" y2="45"/><line x1="184" y1="56" x2="274" y2="56"/><line x1="184" y1="67" x2="274" y2="67"/>
+                <line x1="46" y1="45" x2="136" y2="45"/><line x1="46" y1="56" x2="136" y2="56"/><line x1="46" y1="67" x2="136" y2="67"/>
+              </g>
+              <!-- Spine & Golden Bookmark Ribbon -->
+              <line x1="160" y1="20" x2="160" y2="128" stroke="#B45309" stroke-width="2" opacity="0.5"/>
+              <path d="M155 14H165V144L160 137L155 144V14Z" fill="#EAB308" stroke="#B45309" stroke-width="1"/>
+              <!-- Page badges inside Mushaf -->
+              <text x="229" y="88" text-anchor="middle" fill="#6E7B94" font-size="10" font-weight="700" font-family="Tajawal, sans-serif">الصفحة الحالية</text>
+              <text id="mushaf-curr-page" x="229" y="106" text-anchor="middle" fill="#0A245E" font-size="18" font-weight="800" font-family="Tajawal, sans-serif">1</text>
+              <text x="91" y="88" text-anchor="middle" fill="#6E7B94" font-size="10" font-weight="700" font-family="Tajawal, sans-serif">الصفحة السابقة</text>
+              <text id="mushaf-prev-page" x="91" y="106" text-anchor="middle" fill="#3E4E6E" font-size="17" font-weight="800" font-family="Tajawal, sans-serif">0</text>
+            </svg>
+          </div>
+
           <div class="prog-bar"><div id="khatma-prog-fill" class="prog-fill" style="width:0%"></div></div>
           <div class="khatma-slider-wrap">
             <input type="range" id="khatma-slider" class="khatma-slider" min="0" max="604" value="0" aria-label="شريط تقدم صفحات الختمة" />
@@ -1521,9 +1639,9 @@
 
           <div class="quick-row">
             <button type="button" class="btn btn-sm" data-action="add-khatma" data-delta="-1">-1 ص</button>
-            <button type="button" class="btn btn-sm btn-primary" data-action="add-khatma" data-delta="2">+2 ص</button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="add-khatma" data-delta="1">+ صفحة</button>
             <button type="button" class="btn btn-sm btn-primary" data-action="add-khatma" data-delta="4">+4 ص</button>
-            <button type="button" class="btn btn-sm btn-gold" data-action="add-khatma" data-delta="20">+جزء</button>
+            <button type="button" class="btn btn-sm btn-gold" data-action="add-khatma" data-delta="20">+ جزء</button>
           </div>
           <div style="display:flex;gap:8px;margin-top:10px;">
             <input type="number" id="khatma-custom-input" class="input-field num" min="0" max="3020" placeholder="أدخل رقم الصفحة يدوياً..." />
@@ -1532,15 +1650,14 @@
         </div>
       </section>
 
-      <!-- TAB 3: DHIKR (ADHKAR + TASBIH + DUAS FROM MUKHTASAR AL-NASIHAA) -->
+      <!-- TAB 3: DHIKR (ADHKAR + BEADED TASBIH MERGED + DUAS) -->
       <section id="tab-dhikr" class="tab-panel">
         <div class="seg-bar" id="dhikr-subtabs">
-          <button type="button" class="seg-btn active" data-action="set-dhikr-view" data-view="adhkar">أذكار مختصر النصيحة</button>
-          <button type="button" class="seg-btn" data-action="set-dhikr-view" data-view="tasbih">السبحة</button>
-          <button type="button" class="seg-btn" data-action="set-dhikr-view" data-view="duas">الأدعية</button>
+          <button type="button" class="seg-btn active" data-action="set-dhikr-view" data-view="adhkar">الأذكار والسبحة</button>
+          <button type="button" class="seg-btn" data-action="set-dhikr-view" data-view="duas">الأدعية المأثورة</button>
         </div>
 
-        <!-- Adhkar Subview -->
+        <!-- Merged Adhkar + Interactive Beaded Tasbih -->
         <div id="dhikr-view-adhkar">
           <div class="chip-wrap" id="adhkar-cat-chips">
             <button type="button" class="chip" data-action="set-adhkar-cat" data-cat="morning">الصباح</button>
@@ -1549,24 +1666,30 @@
             <button type="button" class="chip" data-action="set-adhkar-cat" data-cat="sleep">النوم</button>
           </div>
           <div id="adhkar-content-box" class="card"></div>
-        </div>
 
-        <!-- Tasbih Subview -->
-        <div id="dhikr-view-tasbih" style="display:none;">
+          <!-- Beaded Tasbih directly below Adhkar on the same screen -->
           <div class="card">
-            <div class="chip-wrap" id="tasbih-chips"></div>
+            <div class="section-head">
+              <h2 class="section-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="3" r="1.5"/><circle cx="21" cy="12" r="1.5"/><circle cx="12" cy="21" r="1.5"/><circle cx="3" cy="12" r="1.5"/></svg>
+                السبحة التفاعلية
+              </h2>
+              <span id="tasbih-total-badge" class="badge badge-gold">إجمالي اليوم: 0</span>
+            </div>
             <div style="text-align:center;">
-              <div id="tasbih-active-name" style="font-size:15px;font-weight:800;margin-bottom:4px;">سبحان الله</div>
-              <div id="tasbih-ring" class="tasbih-ring-wrap">
-                <button type="button" class="tasbih-circle" data-action="tap-tasbih">
+              <div id="tasbih-active-name" style="font-size:15px;font-weight:800;margin-bottom:2px;">سبحان الله</div>
+              <div class="tasbih-beads-stage">
+                <svg class="tasbih-beads-svg" viewBox="0 0 210 210" aria-hidden="true">
+                  <circle cx="105" cy="105" r="92" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="3 4"/>
+                  <circle id="tbead-0" class="tasbih-bead" cx="105.0" cy="13.0" r="6.2"/><circle id="tbead-1" class="tasbih-bead" cx="122.4" cy="14.7" r="6.2"/><circle id="tbead-2" class="tasbih-bead" cx="139.2" cy="19.6" r="6.2"/><circle id="tbead-3" class="tasbih-bead" cx="154.7" cy="27.6" r="6.2"/><circle id="tbead-4" class="tasbih-bead" cx="168.5" cy="38.4" r="6.2"/><circle id="tbead-5" class="tasbih-bead" cx="179.9" cy="51.6" r="6.2"/><circle id="tbead-6" class="tasbih-bead" cx="188.7" cy="66.8" r="6.2"/><circle id="tbead-7" class="tasbih-bead" cx="194.4" cy="83.3" r="6.2"/><circle id="tbead-8" class="tasbih-bead" cx="196.9" cy="100.6" r="6.2"/><circle id="tbead-9" class="tasbih-bead" cx="196.1" cy="118.1" r="6.2"/><circle id="tbead-10" class="tasbih-bead" cx="191.9" cy="135.1" r="6.2"/><circle id="tbead-11" class="tasbih-bead" cx="184.7" cy="151.0" r="6.2"/><circle id="tbead-12" class="tasbih-bead" cx="174.5" cy="165.2" r="6.2"/><circle id="tbead-13" class="tasbih-bead" cx="161.9" cy="177.3" r="6.2"/><circle id="tbead-14" class="tasbih-bead" cx="147.2" cy="186.8" r="6.2"/><circle id="tbead-15" class="tasbih-bead" cx="130.9" cy="193.3" r="6.2"/><circle id="tbead-16" class="tasbih-bead" cx="113.7" cy="196.6" r="6.2"/><circle id="tbead-17" class="tasbih-bead" cx="96.3" cy="196.6" r="6.2"/><circle id="tbead-18" class="tasbih-bead" cx="79.1" cy="193.3" r="6.2"/><circle id="tbead-19" class="tasbih-bead" cx="62.8" cy="186.8" r="6.2"/><circle id="tbead-20" class="tasbih-bead" cx="48.1" cy="177.3" r="6.2"/><circle id="tbead-21" class="tasbih-bead" cx="35.5" cy="165.2" r="6.2"/><circle id="tbead-22" class="tasbih-bead" cx="25.3" cy="151.0" r="6.2"/><circle id="tbead-23" class="tasbih-bead" cx="18.1" cy="135.1" r="6.2"/><circle id="tbead-24" class="tasbih-bead" cx="13.9" cy="118.1" r="6.2"/><circle id="tbead-25" class="tasbih-bead" cx="13.1" cy="100.6" r="6.2"/><circle id="tbead-26" class="tasbih-bead" cx="15.6" cy="83.3" r="6.2"/><circle id="tbead-27" class="tasbih-bead" cx="21.3" cy="66.8" r="6.2"/><circle id="tbead-28" class="tasbih-bead" cx="30.1" cy="51.6" r="6.2"/><circle id="tbead-29" class="tasbih-bead" cx="41.5" cy="38.4" r="6.2"/><circle id="tbead-30" class="tasbih-bead" cx="55.3" cy="27.6" r="6.2"/><circle id="tbead-31" class="tasbih-bead" cx="70.8" cy="19.6" r="6.2"/><circle id="tbead-32" class="tasbih-bead" cx="87.6" cy="14.7" r="6.2"/>
+                </svg>
+                <button type="button" class="tasbih-center-btn" data-action="tap-tasbih" aria-label="تسبيح">
                   <span id="tasbih-count-num" class="tasbih-count num">0</span>
                   <span id="tasbih-target-num" class="tasbih-target num">/ 100</span>
                 </button>
               </div>
-              <div style="display:flex;justify-content:center;gap:8px;margin-top:10px;">
-                <button type="button" class="btn btn-sm" data-action="reset-tasbih">تصفير</button>
-                <span id="tasbih-total-badge" class="badge badge-primary">إجمالي اليوم: 0</span>
-              </div>
+              <div class="chip-wrap" id="tasbih-chips" style="justify-content:center;"></div>
+              <button type="button" class="btn btn-sm" data-action="reset-tasbih">تصفير العداد</button>
             </div>
           </div>
         </div>
@@ -1588,12 +1711,36 @@
             </h2>
             <span id="sadaqah-goal-badge" class="badge badge-gold">الهدف: 300</span>
           </div>
+
+          <!-- Interactive Glass Sadaqah Jar SVG -->
+          <div class="jar-stage">
+            <svg class="jar-svg" viewBox="0 0 180 190" fill="none" aria-label="برطمان الصدقة">
+              <defs>
+                <clipPath id="jar-interior-clip">
+                  <path d="M52 50H128C141 56 148 70 148 86V156C148 168 138 176 126 176H54C42 176 32 168 32 156V86C32 70 39 56 52 50Z"/>
+                </clipPath>
+              </defs>
+              <!-- Jar Lid -->
+              <rect x="54" y="14" width="72" height="18" rx="6" fill="#0D3B8E" stroke="#EAB308" stroke-width="2"/>
+              <rect x="62" y="32" width="56" height="10" rx="3" fill="#0A245E" stroke="#C59D5F" stroke-width="1.5"/>
+              <!-- Jar Glass Body -->
+              <path d="M52 46H128C143 53 152 68 152 86V156C152 170 140 180 126 180H54C40 180 28 170 28 156V86C28 68 37 53 52 46Z" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="2.2"/>
+              <!-- Dynamic Golden Coins Layer Clipped Inside Jar -->
+              <g id="jar-coins-group" clip-path="url(#jar-interior-clip)"></g>
+              <!-- Glass Reflection Highlight -->
+              <path d="M44 74C41 84 41 138 44 156" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+              <line x1="138" y1="64" x2="148" y2="64" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2"/>
+            </svg>
+            <div id="jar-pct-label" class="jar-pct-label num">0% من هدف الشهر</div>
+          </div>
+
           <div class="khatma-stats">
             <div class="stat-box"><span id="sadaqah-today-val" class="stat-val num">0</span><span class="stat-lbl">صدقة اليوم</span></div>
             <div class="stat-box"><span id="sadaqah-total-val" class="stat-val num">0</span><span class="stat-lbl">إجمالي الشهر</span></div>
             <div class="stat-box"><span id="sadaqah-pct-val" class="stat-val num">0%</span><span class="stat-lbl">من الهدف</span></div>
           </div>
           <div class="prog-bar"><div id="sadaqah-prog-fill" class="prog-fill" style="width:0%"></div></div>
+
           <div class="quick-row">
             <button type="button" class="btn btn-sm btn-primary" data-action="add-sadaqah" data-amount="10">+10</button>
             <button type="button" class="btn btn-sm btn-primary" data-action="add-sadaqah" data-amount="25">+25</button>
@@ -1603,6 +1750,7 @@
           <div style="display:flex;gap:8px;margin-top:10px;">
             <input type="number" id="sadaqah-custom-input" class="input-field num" min="1" placeholder="مبلغ مخصص..." />
             <button type="button" class="btn btn-primary" data-action="add-sadaqah-custom">إضافة</button>
+            <button type="button" class="btn btn-danger" data-action="undo-sadaqah" title="سحب أو تراجع عن آخر مبلغ">تراجع</button>
           </div>
           <div style="display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
             <input type="number" id="sadaqah-goal-input" class="input-field num" min="10" placeholder="تعديل هدف الشهر..." />
@@ -2555,7 +2703,11 @@
       let surah = SURAH_MARKERS[0].s;
       for (const m of SURAH_MARKERS) { if (pageInMushaf >= m.p) surah = m.s; }
 
-      document.getElementById('khatma-surah-badge').textContent = surah;
+      document.getElementById('khatma-surah-badge').textContent = `${surah} • ج ${juz}`;
+      const mCurr = document.getElementById('mushaf-curr-page');
+      const mPrev = document.getElementById('mushaf-prev-page');
+      if (mCurr) mCurr.textContent = current;
+      if (mPrev) mPrev.textContent = Math.max(0, current - 1);
       document.getElementById('khatma-prog-fill').style.width = `${pct}%`;
       document.getElementById('khatma-page-val').textContent = `${current} / ${totalPages}`;
       document.getElementById('khatma-juz-val').textContent = juz;
@@ -2597,16 +2749,27 @@
     }
 
     function renderDhikrTab() {
+      const view = state.dhikrView === 'duas' ? 'duas' : 'adhkar';
       document.querySelectorAll('#dhikr-subtabs .seg-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === state.dhikrView);
+        btn.classList.toggle('active', btn.dataset.view === view);
       });
-      document.getElementById('dhikr-view-adhkar').style.display = state.dhikrView === 'adhkar' ? 'block' : 'none';
-      document.getElementById('dhikr-view-tasbih').style.display = state.dhikrView === 'tasbih' ? 'block' : 'none';
-      document.getElementById('dhikr-view-duas').style.display   = state.dhikrView === 'duas'   ? 'block' : 'none';
+      document.getElementById('dhikr-view-adhkar').style.display = view === 'adhkar' ? 'block' : 'none';
+      document.getElementById('dhikr-view-duas').style.display   = view === 'duas'   ? 'block' : 'none';
 
-      if (state.dhikrView === 'adhkar') renderAdhkarSub();
-      else if (state.dhikrView === 'tasbih') renderTasbihSub();
-      else renderDuasSub();
+      if (view === 'adhkar') {
+        renderAdhkarSub();
+        renderTasbihSub();
+      } else {
+        renderDuasSub();
+      }
+    }
+
+    function updateTasbihBeads(count) {
+      const litCount = count === 0 ? 0 : ((count - 1) % 33) + 1;
+      for (let i = 0; i < 33; i++) {
+        const el = document.getElementById(`tbead-${i}`);
+        if (el) el.classList.toggle('lit', i < litCount);
+      }
     }
 
     function renderAdhkarSub() {
@@ -2667,11 +2830,7 @@
       document.getElementById('tasbih-count-num').textContent = count;
       document.getElementById('tasbih-target-num').textContent = `/ ${active.target}`;
       document.getElementById('tasbih-total-badge').textContent = `إجمالي اليوم: ${total}`;
-      const ringEl = document.getElementById('tasbih-ring');
-      if (ringEl) {
-        const deg = Math.min(360, Math.round(((count % active.target || (count > 0 ? active.target : 0)) / Math.max(1, active.target)) * 360));
-        ringEl.style.setProperty('--tasbih-deg', `${deg}deg`);
-      }
+      updateTasbihBeads(count);
     }
 
     function renderDuasSub() {
@@ -2697,6 +2856,7 @@
       const todayAmt = getDay().sadaqah || 0;
       let total = 0;
       for (let i = 1; i <= 30; i++) total += (state.days[i]?.sadaqah || 0);
+      Object.values(state.shabanDays || {}).forEach(sd => { total += (sd.sadaqah || 0); });
       const pct = Math.min(100, Math.round((total / Math.max(1, state.sadaqahGoal)) * 100));
 
       document.getElementById('sadaqah-goal-badge').textContent = `الهدف: ${state.sadaqahGoal} ${cur}`;
@@ -2704,6 +2864,29 @@
       document.getElementById('sadaqah-total-val').textContent = `${total} ${cur}`;
       document.getElementById('sadaqah-pct-val').textContent = `${pct}%`;
       document.getElementById('sadaqah-prog-fill').style.width = `${pct}%`;
+      const jarLbl = document.getElementById('jar-pct-label');
+      if (jarLbl) jarLbl.textContent = `${pct}% من هدف الشهر`;
+
+      // Render dynamic golden coin stack filling the glass jar proportionally
+      const coinsGroup = document.getElementById('jar-coins-group');
+      if (coinsGroup) {
+        const fillH = Math.round((pct / 100) * 114);
+        const yTop = 176 - fillH;
+        let svgCoins = '';
+        if (fillH > 0) {
+          svgCoins += `<rect x="30" y="${yTop}" width="120" height="${fillH + 4}" fill="#F59E0B" fill-opacity="0.32"/>`;
+          const rows = Math.max(1, Math.ceil(fillH / 12));
+          for (let r = 0; r < rows; r++) {
+            const cy = 169 - r * 12;
+            if (cy < 58) break;
+            const cols = r % 2 === 0 ? [50, 76, 104, 130] : [62, 90, 118];
+            for (const cx of cols) {
+              svgCoins += `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="6.2" fill="#FACC15" stroke="#B45309" stroke-width="1.3"/>`;
+            }
+          }
+        }
+        coinsGroup.innerHTML = svgCoins;
+      }
     }
 
     function renderMonthTab() {
@@ -3026,11 +3209,7 @@
           document.getElementById('tasbih-count-num').textContent = cnt;
           const total = Object.values(state.tasbihCounts).reduce((a, b) => a + b, 0);
           document.getElementById('tasbih-total-badge').textContent = `إجمالي اليوم: ${total}`;
-          const ringEl = document.getElementById('tasbih-ring');
-          if (ringEl) {
-            const deg = Math.min(360, Math.round(((cnt % active.target || (cnt > 0 ? active.target : 0)) / Math.max(1, active.target)) * 360));
-            ringEl.style.setProperty('--tasbih-deg', `${deg}deg`);
-          }
+          updateTasbihBeads(cnt);
           break;
         }
         case 'reset-tasbih':
@@ -3054,8 +3233,10 @@
           if (getDayRelation() === 'future') { showToast('لا يمكن تسجيل صدقة في يوم مستقبلي.', 'warn'); return; }
           const amt = parseFloat(target.dataset.amount) || 0;
           const d = getDay();
+          if (!Array.isArray(d.sadaqahHistory)) d.sadaqahHistory = [];
+          d.sadaqahHistory.push(amt);
           d.sadaqah = (d.sadaqah || 0) + amt;
-          feedbackTap(660, 15);
+          feedbackTap(680, 16);
           saveState();
           renderSadaqahTab();
           break;
@@ -3065,11 +3246,34 @@
           const inp = document.getElementById('sadaqah-custom-input');
           const amt = parseFloat(inp.value);
           if (!isNaN(amt) && amt > 0) {
-            getDay().sadaqah = (getDay().sadaqah || 0) + amt;
+            const d = getDay();
+            if (!Array.isArray(d.sadaqahHistory)) d.sadaqahHistory = [];
+            d.sadaqahHistory.push(amt);
+            d.sadaqah = (d.sadaqah || 0) + amt;
             inp.value = '';
-            feedbackTap(660, 15);
+            feedbackTap(680, 16);
             saveState();
             renderSadaqahTab();
+          }
+          break;
+        }
+        case 'undo-sadaqah': {
+          const d = getDay();
+          if (Array.isArray(d.sadaqahHistory) && d.sadaqahHistory.length > 0) {
+            const last = d.sadaqahHistory.pop();
+            d.sadaqah = Math.max(0, (d.sadaqah || 0) - last);
+            feedbackTap(400, 12);
+            saveState();
+            renderSadaqahTab();
+            showToast(`تم التراجع عن آخر مبلغ (${last})`, 'info');
+          } else if ((d.sadaqah || 0) > 0) {
+            d.sadaqah = 0;
+            feedbackTap(400, 12);
+            saveState();
+            renderSadaqahTab();
+            showToast('تم تصفير صدقة اليوم', 'info');
+          } else {
+            showToast('لا يوجد مبلغ للتراجع عنه اليوم.', 'warn');
           }
           break;
         }

@@ -32,6 +32,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (url.hostname.includes('googletagmanager.com') || url.hostname.includes('google-analytics.com')) return;
 
   if (url.hostname.includes('api.aladhan.com')) {
     event.respondWith(
