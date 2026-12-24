@@ -1011,7 +1011,346 @@
       color: #FDE047;
       border-color: #EAB308;
     }
+
+    /* ============== V5: FULL-BLEED MOSQUE HERO ============== */
+    .full-bleed-hero {
+      position: relative;
+      margin: -12px -14px 12px -14px;
+      background: linear-gradient(160deg, #0D3B8E 0%, #134EB5 55%, #0A245E 100%);
+      color: #FDF8EE;
+      overflow: hidden;
+      padding-bottom: 42px;
+    }
+    html[data-theme="dark"] .full-bleed-hero {
+      background: linear-gradient(160deg, #07132B 0%, #0D2352 60%, #061024 100%);
+    }
+    .hero-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 14px;
+      background: rgba(6, 16, 36, 0.3);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.22);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FEF3C7;
+    }
+    .hero-center-box {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 14px 14px 8px;
+    }
+    .hero-next-label-v5 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #DBEAFE;
+      margin-bottom: 2px;
+    }
+    .hero-clock-v5 {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #FACC15;
+      line-height: 1.1;
+    }
+    .hero-adhan-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FEF3C7;
+      margin-top: 3px;
+    }
+    .hero-mini-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .hero-pill-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .hero-pill-item.iftar {
+      background: rgba(234, 179, 8, 0.2);
+      border-color: rgba(250, 204, 21, 0.5);
+      color: #FEF9C3;
+    }
+    .mosque-skyline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 46px;
+      display: block;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .mosque-skyline path { fill: var(--bg); }
+
+    /* ============== V5: SHABAN / RAMADAN MODE SWITCHER ============== */
+    .mode-switch-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .mode-switch-btn {
+      height: 34px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .mode-switch-btn.active {
+      background: linear-gradient(135deg, #0A245E, #0D3B8E);
+      color: #FDE047;
+    }
+
+    /* ============== V5: 6-COLUMN HORIZONTAL ARCH PRAYERS ============== */
+    .arch-prayers-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      align-items: start;
+    }
+    .arch-prayer-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .arch-window-btn {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 0;
+    }
+    .arch-svg-wrap {
+      width: 100%;
+      max-width: 58px;
+      aspect-ratio: 52 / 64;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .arch-svg-wrap svg { width: 100%; height: 100%; display: block; }
+    .arch-p-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .arch-prayer-col.done .arch-p-name { color: var(--gold-text); }
+    .arch-prayer-col.locked .arch-p-name { color: var(--locked-text); }
+    .arch-p-time {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+    .jamaah-sq-btn {
+      width: 100%;
+      max-width: 54px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .jamaah-sq-btn.active {
+      background: linear-gradient(135deg, #D97706, #EAB308);
+      border-color: #B45309;
+      color: #FFFFFF;
+    }
+    .jamaah-sq-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Compact Night Row (Witr + Qiyam) */
+    .night-prayers-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .night-arch-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 14px 14px 9px 9px;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--royal-border);
+      background: var(--surface-warm);
+      text-align: right;
+    }
+    .night-arch-btn.done {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      border-top-color: var(--gold-bright);
+    }
+    .night-arch-btn.locked {
+      background: var(--locked-bg);
+      border-top-color: var(--border);
+      opacity: 0.68;
+    }
+    .night-arch-icon { width: 26px; height: 32px; flex-shrink: 0; }
+
+    /* ============== V5: 6-COLUMN MINI ARCHES FOR SUNNAH ============== */
+    .sunnah-arch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+    .sunnah-arch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px 5px;
+      border-radius: 20px 20px 8px 8px;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--royal-border);
+      background: var(--surface-warm);
+      text-align: center;
+    }
+    .sunnah-arch-btn.done {
+      background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+      border-color: #D97706;
+      border-top-color: #EAB308;
+      color: #78350F;
+    }
+    html[data-theme="dark"] .sunnah-arch-btn.done {
+      background: linear-gradient(180deg, #4A3810 0%, #33260B 100%);
+      border-color: #D97706;
+      color: #FDE047;
+    }
+    .sunnah-arch-btn.locked {
+      background: var(--locked-bg);
+      border-top-color: var(--border);
+      color: var(--locked-text);
+      opacity: 0.65;
+    }
+    .sunnah-arch-name { font-size: 9.5px; font-weight: 800; line-height: 1.2; }
+    .sunnah-arch-rk { font-size: 9px; font-weight: 700; opacity: 0.8; }
+
+    /* ============== V5: SHABAN TRAINING HABITS ============== */
+    .shaban-task-list { display: flex; flex-direction: column; gap: 6px; }
+    .shaban-task-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .shaban-task-btn.done {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold-text);
+    }
+
+    /* ============== V5: KHATMA 5-PRAYER WIRD GRID & STATUS ============== */
+    .khatma-plan-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: rgba(8, 18, 41, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px;
+      margin-bottom: 10px;
+    }
+    .khatma-plan-btn {
+      height: 32px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #CBD5E1;
+    }
+    .khatma-plan-btn.active {
+      background: #EAB308;
+      color: #0A245E;
+    }
+    .khatma-status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #FEF3C7;
+    }
+    .khatma-status-pill.ahead { background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.5); color: #A7F3D0; }
+    .khatma-status-pill.behind { background: rgba(245, 158, 11, 0.22); border-color: rgba(251, 191, 36, 0.55); color: #FDE68A; }
+    .wird-5-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .wird-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 8px 3px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .wird-btn.done {
+      background: #EAB308;
+      border-color: #FACC15;
+      color: #0A245E;
+    }
+    .wird-sub { font-size: 9.5px; font-weight: 700; opacity: 0.88; }
+
   </style>
+  <!-- GOOGLE_ANALYTICS_PLACEHOLDER -->
 </head>
 <body>
   <div id="app-root" class="app-shell">
@@ -1035,41 +1374,37 @@
     <main class="main-content">
       <!-- TAB 1: TODAY -->
       <section id="tab-today" class="tab-panel active">
-        <!-- Compact Hero Card (Ramadan slim bar + Next Prayer Countdown + Fajr/Maghrib) -->
-        <div class="hero-card">
-          <div class="hero-arch-bg" aria-hidden="true">
-            <svg width="210" height="120" viewBox="0 0 210 120" fill="none">
-              <path d="M125 120V74C125 46 150 28 165 18C180 28 205 46 205 74V120H125Z" stroke="#FACC15" stroke-width="2" fill="none"/>
-              <path d="M138 120V78C138 56 155 42 165 34C175 42 192 56 192 78V120" stroke="#FACC15" stroke-width="1.2" fill="none"/>
-              <path d="M74 56A24 24 0 1 1 50 24A18 18 0 0 0 74 56Z" fill="#FACC15"/>
-              <circle cx="96" cy="34" r="2.2" fill="#FACC15"/>
-              <circle cx="110" cy="48" r="1.6" fill="#FACC15"/>
-            </svg>
-          </div>
-          <div class="ramadan-strip">
+        <!-- Full-bleed Royal Mosque Hero -->
+        <div class="full-bleed-hero">
+          <div class="hero-top-meta">
             <span class="ramadan-strip-label">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <span id="ramadan-status-text">متبقي ... على رمضان</span>
             </span>
             <span id="ramadan-status-pct" class="ramadan-strip-pct num">0%</span>
           </div>
           <div class="thin-track"><div id="ramadan-progress-fill" class="thin-fill"></div></div>
-          <div class="hero-body">
-            <div class="hero-next">
-              <div id="hero-next-prayer-name" class="hero-next-label">الصلاة القادمة</div>
-              <div id="hero-countdown-clock" class="hero-clock num">00:00:00</div>
-            </div>
-            <div class="hero-times">
-              <div class="mini-time-box">
-                <span class="mini-time-label">الإمساك / الفجر</span>
-                <span id="hero-fajr-time" class="mini-time-val num">--:--</span>
-              </div>
-              <div class="mini-time-box iftar">
-                <span class="mini-time-label">الإفطار / المغرب</span>
-                <span id="hero-maghrib-time" class="mini-time-val num">--:--</span>
-              </div>
+
+          <div class="hero-center-box">
+            <div id="hero-next-prayer-name" class="hero-next-label-v5">الصلاة القادمة</div>
+            <div id="hero-countdown-clock" class="hero-clock-v5 num">00:00:00</div>
+            <div id="hero-next-adhan-time" class="hero-adhan-sub">الأذان: --:--</div>
+            <div class="hero-mini-pills">
+              <span class="hero-pill-item">الإمساك: <strong id="hero-fajr-time" class="num">--:--</strong></span>
+              <span class="hero-pill-item iftar">الإفطار: <strong id="hero-maghrib-time" class="num">--:--</strong></span>
             </div>
           </div>
+
+          <!-- Static lightweight Mosque Silhouette blending into page background -->
+          <svg class="mosque-skyline" viewBox="0 0 640 46" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 46V35H122V19L127 8L132 19V35H216C235 35 256 16 286 10C298 7 311 4 320 1C329 4 342 7 354 10C384 16 405 35 424 35H508V19L513 8L518 19V35H640V46H0Z"/>
+          </svg>
+        </div>
+
+        <!-- Mode Switcher: Shaban Prep vs Ramadan -->
+        <div class="mode-switch-bar" id="planner-mode-bar">
+          <button type="button" class="mode-switch-btn" data-action="set-planner-mode" data-mode="shaban">وضع شعبان (التدريب)</button>
+          <button type="button" class="mode-switch-btn" data-action="set-planner-mode" data-mode="ramadan">شهر رمضان</button>
         </div>
 
         <!-- Single Day Switcher & Smart Progress -->
@@ -1093,7 +1428,7 @@
 
         <div id="day-relation-notice"></div>
 
-        <!-- Prayers Card (Immediately visible in top half of screen) -->
+        <!-- Horizontal 6-Arch Prayers + Night Row -->
         <div class="card card-tight">
           <div class="section-head">
             <h2 class="section-title">
@@ -1102,19 +1437,32 @@
             </h2>
             <span id="prayers-counter-badge" class="badge badge-primary num">0 / 0</span>
           </div>
-          <div id="prayers-list" class="prayer-list"></div>
+          <div id="prayers-list" class="arch-prayers-grid"></div>
+          <div id="night-prayers-list" class="night-prayers-row"></div>
         </div>
 
-        <!-- Sunnah Card -->
+        <!-- Horizontal 6-Mini-Arch Sunnah Prayers -->
         <div class="card card-tight">
           <div class="section-head">
             <h2 class="section-title">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m19.07 4.93-2.83 2.83"/><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/></svg>
               السنن الرواتب والضحى
             </h2>
-            <span id="sunnah-counter-badge" class="badge">0 ركعة</span>
+            <span id="sunnah-counter-badge" class="badge badge-gold">0 من 12 ركعة</span>
           </div>
-          <div id="sunnah-grid" class="sunnah-grid"></div>
+          <div id="sunnah-grid" class="sunnah-arch-grid"></div>
+        </div>
+
+        <!-- Shaban Training Card (Visible only in Shaban Mode) -->
+        <div id="shaban-training-card" class="card card-tight" style="display:none;">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+              مهام التدريب والاستعداد (شعبان)
+            </h2>
+            <span id="shaban-tasks-badge" class="badge badge-gold num">0 / 5</span>
+          </div>
+          <div id="shaban-tasks-list" class="shaban-task-list"></div>
         </div>
 
         <!-- Daily Good Deed -->
@@ -1136,24 +1484,41 @@
           <div class="section-head">
             <h2 class="section-title">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              متابعة ختمة القرآن
+              خطة ختمة القرآن
             </h2>
             <span id="khatma-surah-badge" class="badge badge-gold">سورة الفاتحة</span>
           </div>
-          <div class="seg-bar" id="khatma-target-bar">
-            <button type="button" class="seg-btn" data-action="set-khatma-target" data-val="1">ختمة (20 ص/يوم)</button>
-            <button type="button" class="seg-btn" data-action="set-khatma-target" data-val="2">ختمتان (40 ص/يوم)</button>
-            <button type="button" class="seg-btn" data-action="set-khatma-target" data-val="3">3 ختمات (60 ص/يوم)</button>
+
+          <div class="khatma-plan-bar" id="khatma-target-bar">
+            <button type="button" class="khatma-plan-btn" data-action="set-khatma-target" data-val="1">ختمة</button>
+            <button type="button" class="khatma-plan-btn" data-action="set-khatma-target" data-val="2">ختمتان</button>
+            <button type="button" class="khatma-plan-btn" data-action="set-khatma-target" data-val="3">3 ختمات</button>
+            <button type="button" class="khatma-plan-btn" data-action="set-khatma-target" data-val="4">4 ختمات</button>
+            <button type="button" class="khatma-plan-btn" data-action="set-khatma-target" data-val="5">5 ختمات</button>
           </div>
+
           <div class="prog-bar"><div id="khatma-prog-fill" class="prog-fill" style="width:0%"></div></div>
           <div class="khatma-slider-wrap">
             <input type="range" id="khatma-slider" class="khatma-slider" min="0" max="604" value="0" aria-label="شريط تقدم صفحات الختمة" />
           </div>
+
           <div class="khatma-stats">
             <div class="stat-box"><span id="khatma-page-val" class="stat-val num">0</span><span class="stat-lbl">الصفحة الحالية</span></div>
             <div class="stat-box"><span id="khatma-juz-val" class="stat-val num">1</span><span class="stat-lbl">الجزء</span></div>
-            <div class="stat-box"><span id="khatma-pct-val" class="stat-val num">0%</span><span class="stat-lbl">نسبة الإنجاز</span></div>
+            <div class="stat-box"><span id="khatma-pct-val" class="stat-val num">0%</span><span class="stat-lbl">الإنجاز</span></div>
           </div>
+
+          <div id="khatma-plan-status" class="khatma-status-pill">أنت ماشي مع الخطة ✓</div>
+
+          <!-- Daily 5-Prayer Wird Split -->
+          <div style="margin-top:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#FEF3C7;">
+              <span>ورد اليوم المقسّم على الصلوات الخمس</span>
+              <span id="khatma-wird-hint" class="num">4 صفحات / صلاة</span>
+            </div>
+            <div id="khatma-wird-grid" class="wird-5-grid"></div>
+          </div>
+
           <div class="quick-row">
             <button type="button" class="btn btn-sm" data-action="add-khatma" data-delta="-1">-1 ص</button>
             <button type="button" class="btn btn-sm btn-primary" data-action="add-khatma" data-delta="2">+2 ص</button>
@@ -1161,8 +1526,8 @@
             <button type="button" class="btn btn-sm btn-gold" data-action="add-khatma" data-delta="20">+جزء</button>
           </div>
           <div style="display:flex;gap:8px;margin-top:10px;">
-            <input type="number" id="khatma-custom-input" class="input-field num" min="0" max="1812" placeholder="أدخل رقم الصفحة يدوياً..." />
-            <button type="button" class="btn btn-primary" data-action="set-khatma-custom">حفظ</button>
+            <input type="number" id="khatma-custom-input" class="input-field num" min="0" max="3020" placeholder="أدخل رقم الصفحة يدوياً..." />
+            <button type="button" class="btn btn-gold" data-action="set-khatma-custom">حفظ</button>
           </div>
         </div>
       </section>
@@ -1566,6 +1931,60 @@
     const SVG_CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     const SVG_LOCK  = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
+    const SVG_PEOPLE_3 = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a3 3 0 0 1 0 5.75"/></svg>';
+
+    const SHABAN_TASKS = [
+      { id: 'fasting', name: 'صيام الإثنين والخميس / الأيام البيض' },
+      { id: 'quran',   name: 'ورد قرآن تمهيدي (صفحتان على الأقل)' },
+      { id: 'fard',    name: 'المحافظة على الفرائض في وقتها' },
+      { id: 'adhkar',  name: 'أذكار الصباح والمساء كاملة' },
+      { id: 'qiyam2',  name: 'ركعتا قيام ليل تمهيدية' }
+    ];
+
+    const WIRD_PRAYERS = [
+      { id: 'fajr',    name: 'الفجر' },
+      { id: 'dhuhr',   name: 'الظهر' },
+      { id: 'asr',     name: 'العصر' },
+      { id: 'maghrib', name: 'المغرب' },
+      { id: 'isha',    name: 'العشاء' }
+    ];
+
+    function buildArchSVG(status) {
+      // status: 'done' | 'open' | 'locked'
+      if (status === 'done') {
+        return `<svg viewBox="0 0 52 64" fill="none" aria-hidden="true">
+          <path d="M4 62V26C4 14 16 6 26 2C36 6 48 14 48 26V62H4Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+          <path d="M9 60V28C9 18 18 11 26 7.5C34 11 43 18 43 28V60H9Z" fill="#FEF08A" fill-opacity="0.45"/>
+          <line x1="26" y1="9" x2="26" y2="17" stroke="#78350F" stroke-width="1.6"/>
+          <path d="M21 20H31L29.5 31H22.5L21 20Z" fill="#FFFBEB" stroke="#78350F" stroke-width="1.5"/>
+          <circle cx="26" cy="25.5" r="2.2" fill="#D97706"/>
+          <circle cx="19" cy="46" r="2.6" fill="#78350F"/>
+          <path d="M14.5 55C14.5 51.5 16.5 49.5 19 49.5C21.5 49.5 23.5 51.5 23.5 55" fill="#78350F"/>
+          <circle cx="26" cy="44" r="2.9" fill="#78350F"/>
+          <path d="M21 55C21 51 23.2 48.5 26 48.5C28.8 48.5 31 51 31 55" fill="#78350F"/>
+          <circle cx="33" cy="46" r="2.6" fill="#78350F"/>
+          <path d="M28.5 55C28.5 51.5 30.5 49.5 33 49.5C35.5 49.5 37.5 51.5 37.5 55" fill="#78350F"/>
+        </svg>`;
+      }
+      if (status === 'locked') {
+        return `<svg viewBox="0 0 52 64" fill="none" aria-hidden="true">
+          <path d="M4 62V26C4 14 16 6 26 2C36 6 48 14 48 26V62H4Z" fill="var(--locked-bg)" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <rect x="19" y="32" width="14" height="11" rx="2.5" stroke="var(--locked-text)" stroke-width="1.8"/>
+          <path d="M22 32V28A4 4 0 0 1 30 28V32" stroke="var(--locked-text)" stroke-width="1.8"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 52 64" fill="none" aria-hidden="true">
+        <path d="M4 62V26C4 14 16 6 26 2C36 6 48 14 48 26V62H4Z" fill="#0D3B8E" stroke="#C59D5F" stroke-width="1.8"/>
+        <path d="M10 60V28C10 19 18 12.5 26 9C34 12.5 42 19 42 28V60" stroke="#FACC15" stroke-opacity="0.35" stroke-width="1.2"/>
+        <circle cx="26" cy="34" r="5" stroke="#FACC15" stroke-opacity="0.7" stroke-width="1.5"/>
+      </svg>`;
+    }
+
+    function getLocalDateKey(offsetDays = 0) {
+      const d = new Date(Date.now() + offsetDays * 86400000);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
     // ===================== HIJRI & RAMADAN ENGINE =====================
     function getHijriParts(date, offsetDays = 0) {
       const shifted = new Date(date.getTime() + offsetDays * 86400000);
@@ -1625,6 +2044,8 @@
         sunnah: {},
         adhkarDone: { morning: false, evening: false, sleep: false, wake: false },
         adhkarCounts: {},
+        shabanTasks: {},
+        wirdDone: {},
         challengeDone: false,
         sadaqah: 0
       };
@@ -1638,6 +2059,9 @@
         activeTab: 'today',
         dhikrView: 'adhkar',
         themeMode: 'auto', // 'auto' | 'light' | 'dark'
+        plannerMode: rStat.inRamadan ? 'ramadan' : 'shaban', // auto Shaban before Ramadan
+        shabanOffset: 0, // 0 = today, -1 = yesterday, etc.
+        shabanDays: {},
         currentDay: rStat.ramadanDay,
         hijriOffset: 0,
         city: 'cairo',
@@ -1668,7 +2092,7 @@
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
         const def = createDefaultState();
-        return { ...def, ...parsed, days: { ...def.days, ...(parsed.days || {}) } };
+        return { ...def, ...parsed, days: { ...def.days, ...(parsed.days || {}) }, shabanDays: { ...(parsed.shabanDays || {}) } };
       } catch (e) {
         return createDefaultState();
       }
@@ -1678,10 +2102,22 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    function getDay(dayNum = state.currentDay) {
-      if (!state.days[dayNum]) state.days[dayNum] = createEmptyDay();
-      if (!state.days[dayNum].adhkarCounts) state.days[dayNum].adhkarCounts = {};
-      return state.days[dayNum];
+    function getDay(dayNum = null) {
+      if (state.plannerMode === 'shaban' && dayNum === null) {
+        const key = getLocalDateKey(state.shabanOffset || 0);
+        if (!state.shabanDays[key]) state.shabanDays[key] = createEmptyDay();
+        const sd = state.shabanDays[key];
+        if (!sd.adhkarCounts) sd.adhkarCounts = {};
+        if (!sd.shabanTasks) sd.shabanTasks = {};
+        if (!sd.wirdDone) sd.wirdDone = {};
+        return sd;
+      }
+      const n = dayNum === null ? state.currentDay : dayNum;
+      if (!state.days[n]) state.days[n] = createEmptyDay();
+      const rd = state.days[n];
+      if (!rd.adhkarCounts) rd.adhkarCounts = {};
+      if (!rd.wirdDone) rd.wirdDone = {};
+      return rd;
     }
 
     function getFallbackTimings() {
@@ -1802,14 +2238,21 @@
       return computeRamadanStatus(state.hijriOffset).ramadanDay;
     }
 
-    function getDayRelation(dayNum = state.currentDay) {
+    function getDayRelation(dayNum = null) {
+      if (state.plannerMode === 'shaban' && dayNum === null) {
+        const off = state.shabanOffset || 0;
+        if (off > 0) return 'future';
+        if (off < 0) return 'past';
+        return 'today';
+      }
+      const n = dayNum === null ? state.currentDay : dayNum;
       const activeToday = getActiveTodayDay();
-      if (dayNum > activeToday) return 'future';
-      if (dayNum < activeToday) return 'past';
+      if (n > activeToday) return 'future';
+      if (n < activeToday) return 'past';
       return 'today';
     }
 
-    function getPrayerLockStatus(prayerObj, dayNum = state.currentDay) {
+    function getPrayerLockStatus(prayerObj, dayNum = null) {
       const rel = getDayRelation(dayNum);
       if (rel === 'future') return { unlocked: false, reason: 'future', remainingText: '' };
       if (rel === 'past')   return { unlocked: true, reason: 'past', remainingText: '' };
@@ -1827,7 +2270,7 @@
       return { unlocked: false, reason: 'time', remainingText: formatRemainingHM(targetMin - nowMin) };
     }
 
-    function getAdhkarLockStatus(cat, dayNum = state.currentDay) {
+    function getAdhkarLockStatus(cat, dayNum = null) {
       const rel = getDayRelation(dayNum);
       if (rel === 'future') return { unlocked: false, msg: 'لا يمكن تسجيل أذكار في يوم مستقبلي.' };
       if (rel === 'past')   return { unlocked: true, msg: '' };
@@ -1845,7 +2288,7 @@
       return { unlocked: true, msg: '' };
     }
 
-    function computeSmartDayProgress(dayNum = state.currentDay) {
+    function computeSmartDayProgress(dayNum = null) {
       const d = getDay(dayNum);
       const rel = getDayRelation(dayNum);
       if (rel === 'future') return { pct: 0, doneUnlocked: 0, totalUnlocked: 0 };
@@ -1892,21 +2335,22 @@
     // ===================== ULTRA-LIGHT 1-SECOND CLOCK (DIRECT textContent ONLY) =====================
     const elHeroNextName = document.getElementById('hero-next-prayer-name');
     const elHeroClock = document.getElementById('hero-countdown-clock');
+    const elHeroNextAdhan = document.getElementById('hero-next-adhan-time');
 
     function getNextPrayerInfo() {
       const now = new Date();
       const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
       const schedule = [
-        { name: 'الفجر',          sec: parseMinutes(todayTimings.Fajr) * 60 },
-        { name: 'الظهر',          sec: parseMinutes(todayTimings.Dhuhr) * 60 },
-        { name: 'العصر',          sec: parseMinutes(todayTimings.Asr) * 60 },
-        { name: 'المغرب (الإفطار)', sec: parseMinutes(todayTimings.Maghrib) * 60 },
-        { name: 'العشاء',         sec: parseMinutes(todayTimings.Isha) * 60 }
+        { name: 'الفجر',            time: todayTimings.Fajr,    sec: parseMinutes(todayTimings.Fajr) * 60 },
+        { name: 'الظهر',            time: todayTimings.Dhuhr,   sec: parseMinutes(todayTimings.Dhuhr) * 60 },
+        { name: 'العصر',            time: todayTimings.Asr,     sec: parseMinutes(todayTimings.Asr) * 60 },
+        { name: 'المغرب (الإفطار)', time: todayTimings.Maghrib, sec: parseMinutes(todayTimings.Maghrib) * 60 },
+        { name: 'العشاء',           time: todayTimings.Isha,    sec: parseMinutes(todayTimings.Isha) * 60 }
       ];
       for (let i = 0; i < schedule.length; i++) {
-        if (schedule[i].sec > nowSec) return { name: schedule[i].name, remSec: schedule[i].sec - nowSec };
+        if (schedule[i].sec > nowSec) return { name: schedule[i].name, time: schedule[i].time, remSec: schedule[i].sec - nowSec };
       }
-      return { name: 'الفجر (السحور)', remSec: (86400 - nowSec) + schedule[0].sec };
+      return { name: 'الفجر (السحور)', time: schedule[0].time, remSec: (86400 - nowSec) + schedule[0].sec };
     }
 
     function formatClock(sec) {
@@ -1922,6 +2366,7 @@
       const next = getNextPrayerInfo();
       elHeroNextName.textContent = `المتبقي على صلاة ${next.name}`;
       elHeroClock.textContent = formatClock(next.remSec);
+      if (elHeroNextAdhan) elHeroNextAdhan.textContent = `موعد الأذان: ${format12h(next.time)}`;
 
       // Only once per minute, check if a prayer boundary crossed to update Auto Theme & unlock status
       const curMin = getNowMinutes();
@@ -1964,18 +2409,32 @@
     }
 
     function renderTodayTab() {
-      const dayNum = state.currentDay;
-      const d = getDay(dayNum);
-      const rel = getDayRelation(dayNum);
-      const prog = computeSmartDayProgress(dayNum);
+      const isShaban = state.plannerMode === 'shaban';
+      const d = getDay();
+      const rel = getDayRelation();
+      const prog = computeSmartDayProgress();
 
-      document.getElementById('current-day-label').textContent = `اليوم ${dayNum}`;
+      // Mode toggle UI
+      document.querySelectorAll('#planner-mode-bar .mode-switch-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === state.plannerMode);
+      });
+
+      if (isShaban) {
+        const off = state.shabanOffset || 0;
+        const h = getHijriParts(new Date(Date.now() + off * 86400000), state.hijriOffset);
+        document.getElementById('current-day-label').textContent = off === 0 ? 'تدريب اليوم' : h.arFormatted;
+        document.getElementById('btn-prev-day').disabled = off <= -29;
+        document.getElementById('btn-next-day').disabled = off >= 0;
+      } else {
+        document.getElementById('current-day-label').textContent = `اليوم ${state.currentDay}`;
+        document.getElementById('btn-prev-day').disabled = state.currentDay <= 1;
+        document.getElementById('btn-next-day').disabled = state.currentDay >= 30;
+      }
+
       const badgeEl = document.getElementById('current-day-badge');
-      badgeEl.textContent = rel === 'today' ? 'اليوم' : (rel === 'past' ? 'يوم سابق' : 'يوم قادم');
+      badgeEl.textContent = isShaban ? (rel === 'today' ? 'شعبان' : 'يوم سابق') : (rel === 'today' ? 'اليوم' : (rel === 'past' ? 'سابق' : 'قادم'));
       badgeEl.className = rel === 'today' ? 'badge badge-primary' : (rel === 'future' ? 'badge badge-gold' : 'badge');
 
-      document.getElementById('btn-prev-day').disabled = dayNum <= 1;
-      document.getElementById('btn-next-day').disabled = dayNum >= 30;
       document.getElementById('smart-progress-text').textContent = `الإنجاز: ${prog.pct}%`;
       document.getElementById('prayers-counter-badge').textContent = `${prog.doneUnlocked} / ${prog.totalUnlocked}`;
 
@@ -1988,36 +2447,57 @@
         noticeEl.innerHTML = '';
       }
 
-      // Prayers List
-      const prayersHtml = PRAYERS.map(p => {
-        const lock = getPrayerLockStatus(p, dayNum);
+      // Row 1: Horizontal 6-Arch Prayers (Fajr, Dhuhr, Asr, Maghrib, Isha, Taraweeh)
+      const mainSix = PRAYERS.slice(0, 6);
+      const archHtml = mainSix.map(p => {
+        const lock = getPrayerLockStatus(p);
         const done = !!d.prayers[p.id];
         const jamaah = !!d.jamaah[p.id];
-        const rowClass = !lock.unlocked ? 'prayer-row locked' : (done ? 'prayer-row done' : 'prayer-row');
-        const timeStr = p.id === 'taraweeh' || p.id === 'witr' || p.id === 'qiyam'
-          ? 'بعد العشاء'
-          : format12h(todayTimings[p.key]);
-
+        const status = !lock.unlocked ? 'locked' : (done ? 'done' : 'open');
+        const shortTime = p.id === 'taraweeh' ? 'بعد العشاء' : cleanTimeStr(todayTimings[p.key]);
         return `
-          <div class="${rowClass}">
-            <button type="button" class="prayer-main-btn" data-action="toggle-prayer" data-id="${p.id}">
-              <span class="check-circle">${!lock.unlocked ? SVG_LOCK : (done ? SVG_CHECK : '')}</span>
-              <span class="prayer-name">${p.name}</span>
-              <span class="prayer-time num">${timeStr}</span>
+          <div class="arch-prayer-col ${status}">
+            <button type="button" class="arch-window-btn" data-action="toggle-prayer" data-id="${p.id}">
+              <span class="arch-svg-wrap">${buildArchSVG(status)}</span>
+              <span class="arch-p-name">${p.name}</span>
+              <span class="arch-p-time num">${shortTime}</span>
             </button>
-            ${p.hasJamaah && lock.unlocked ? `<button type="button" class="jamaah-btn ${jamaah ? 'active' : ''}" data-action="toggle-jamaah" data-id="${p.id}">جماعة</button>` : ''}
+            <button type="button" class="jamaah-sq-btn ${jamaah ? 'active' : ''}" data-action="toggle-jamaah" data-id="${p.id}" ${!lock.unlocked ? 'disabled' : ''} title="صلاة الجماعة">
+              ${SVG_PEOPLE_3}<span>جماعة</span>
+            </button>
           </div>
         `;
       }).join('');
-      document.getElementById('prayers-list').innerHTML = prayersHtml;
+      document.getElementById('prayers-list').innerHTML = archHtml;
 
-      // Sunnah Grid
-      let totalRakahs = 0;
+      // Row 2: Compact Night Row (Witr + Qiyam)
+      const nightTwo = PRAYERS.slice(6);
+      document.getElementById('night-prayers-list').innerHTML = nightTwo.map(p => {
+        const lock = getPrayerLockStatus(p);
+        const done = !!d.prayers[p.id];
+        const status = !lock.unlocked ? 'locked' : (done ? 'done' : 'open');
+        return `
+          <button type="button" class="night-arch-btn ${status}" data-action="toggle-prayer" data-id="${p.id}">
+            <span class="night-arch-icon">${buildArchSVG(status)}</span>
+            <span style="display:flex;flex-direction:column;gap:1px;">
+              <span style="font-size:13px;font-weight:800;color:var(--text);">${p.name}</span>
+              <span style="font-size:10.5px;font-weight:700;color:var(--text-muted);">${!lock.unlocked ? 'بعد العشاء' : (done ? 'تمت ✓' : 'متاح حتى الفجر')}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Horizontal 6-Mini-Arch Sunnah Prayers
+      let rawatibRakahs = 0;
+      let duhaDone = false;
       const nowMin = getNowMinutes();
       const fajrMin = parseMinutes(todayTimings.Fajr);
-      const sunnahHtml = SUNNAH_LIST.map(s => {
+      document.getElementById('sunnah-grid').innerHTML = SUNNAH_LIST.map(s => {
         const done = !!d.sunnah[s.id];
-        if (done) totalRakahs += s.rakahs;
+        if (done) {
+          if (s.isRawatib) rawatibRakahs += s.rakahs;
+          else duhaDone = true;
+        }
         let unlocked = true;
         if (rel === 'future') unlocked = false;
         else if (rel === 'today') {
@@ -2025,21 +2505,38 @@
           if (nowMin < fajrMin) unlocked = (s.unlockKey === 'Isha');
           else unlocked = nowMin >= targetMin;
         }
-        const cls = !unlocked ? 'sunnah-btn locked' : (done ? 'sunnah-btn done' : 'sunnah-btn');
+        const cls = !unlocked ? 'sunnah-arch-btn locked' : (done ? 'sunnah-arch-btn done' : 'sunnah-arch-btn');
         return `
           <button type="button" class="${cls}" data-action="toggle-sunnah" data-id="${s.id}">
-            <span>${s.name}</span>
-            <span class="sunnah-sub">${!unlocked ? 'مقفول' : `${s.rakahs} ركعات`}</span>
+            <span class="sunnah-arch-name">${s.name}</span>
+            <span class="sunnah-arch-rk">${!unlocked ? 'قفل' : (done ? '✓' : `${s.rakahs}ر`)}</span>
           </button>
         `;
       }).join('');
-      document.getElementById('sunnah-grid').innerHTML = sunnahHtml;
-      document.getElementById('sunnah-counter-badge').textContent = `${totalRakahs} ركعة`;
+      document.getElementById('sunnah-counter-badge').textContent = `${rawatibRakahs} من 12 ركعة${duhaDone ? ' + الضحى' : ''}`;
+
+      // Shaban Training Card (only in Shaban mode)
+      const shabanCard = document.getElementById('shaban-training-card');
+      if (isShaban) {
+        shabanCard.style.display = 'block';
+        const st = d.shabanTasks || {};
+        const doneTasks = SHABAN_TASKS.filter(t => st[t.id]).length;
+        document.getElementById('shaban-tasks-badge').textContent = `${doneTasks} / ${SHABAN_TASKS.length}`;
+        document.getElementById('shaban-tasks-list').innerHTML = SHABAN_TASKS.map(t => `
+          <button type="button" class="shaban-task-btn ${st[t.id] ? 'done' : ''}" data-action="toggle-shaban-task" data-id="${t.id}">
+            <span class="check-circle" style="${st[t.id] ? 'background:#D97706;border-color:#D97706;color:#fff;' : ''}">${st[t.id] ? SVG_CHECK : ''}</span>
+            <span>${t.name}</span>
+          </button>
+        `).join('');
+      } else {
+        shabanCard.style.display = 'none';
+      }
 
       // Daily Good Deed
-      const deedText = GOOD_DEEDS[(dayNum - 1) % GOOD_DEEDS.length];
+      const deedIdx = isShaban ? (new Date().getDate() - 1) : (state.currentDay - 1);
+      const deedText = GOOD_DEEDS[Math.abs(deedIdx) % GOOD_DEEDS.length];
       document.getElementById('challenge-status-badge').textContent = d.challengeDone ? 'تم الإنجاز ✓' : 'قيد التنفيذ';
-      document.getElementById('challenge-status-badge').className = d.challengeDone ? 'badge badge-primary' : 'badge';
+      document.getElementById('challenge-status-badge').className = d.challengeDone ? 'badge badge-gold' : 'badge';
       document.getElementById('challenge-body').innerHTML = `
         <p class="challenge-text">${deedText}</p>
         <button type="button" class="btn btn-full ${d.challengeDone ? '' : 'btn-primary'}" data-action="toggle-challenge">
@@ -2049,7 +2546,8 @@
     }
 
     function renderKhatmaTab() {
-      const totalPages = 604 * state.khatmaTarget;
+      const target = Math.min(5, Math.max(1, state.khatmaTarget || 1));
+      const totalPages = 604 * target;
       const current = Math.min(totalPages, Math.max(0, state.khatmaPage));
       const pct = Math.min(100, Math.round((current / totalPages) * 100));
       const pageInMushaf = current === 0 ? 1 : ((current - 1) % 604) + 1;
@@ -2065,9 +2563,37 @@
       const sliderEl = document.getElementById('khatma-slider');
       if (sliderEl) { sliderEl.max = totalPages; sliderEl.value = current; }
 
-      document.querySelectorAll('#khatma-target-bar .seg-btn').forEach(btn => {
-        btn.classList.toggle('active', parseInt(btn.dataset.val, 10) === state.khatmaTarget);
+      document.querySelectorAll('#khatma-target-bar .khatma-plan-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.val, 10) === target);
       });
+
+      // 5-Prayer Daily Wird Split
+      const pagesPerPrayer = 4 * target;
+      document.getElementById('khatma-wird-hint').textContent = `${pagesPerPrayer} صفحات / صلاة (${pagesPerPrayer * 5} ص/يوم)`;
+      const d = getDay();
+      const wd = d.wirdDone || {};
+      document.getElementById('khatma-wird-grid').innerHTML = WIRD_PRAYERS.map(wp => `
+        <button type="button" class="wird-btn ${wd[wp.id] ? 'done' : ''}" data-action="toggle-khatma-wird" data-id="${wp.id}">
+          <span>${wp.name}</span>
+          <span class="wird-sub num">${wd[wp.id] ? 'تم ✓' : `+${pagesPerPrayer} ص`}</span>
+        </button>
+      `).join('');
+
+      // Smart Status vs Current Day
+      const activeDay = state.plannerMode === 'ramadan' ? Math.max(1, getActiveTodayDay()) : 1;
+      const expectedPages = Math.min(totalPages, activeDay * 20 * target);
+      const diff = current - expectedPages;
+      const statusEl = document.getElementById('khatma-plan-status');
+      if (Math.abs(diff) <= 2) {
+        statusEl.textContent = 'أنت ماشي مع الخطة تماماً ✓';
+        statusEl.className = 'khatma-status-pill ahead';
+      } else if (diff > 2) {
+        statusEl.textContent = `ممتاز! متقدم عن الخطة بـ ${diff} صفحة ✓`;
+        statusEl.className = 'khatma-status-pill ahead';
+      } else {
+        statusEl.textContent = `متأخر عن خطة اليوم بـ ${Math.abs(diff)} صفحة`;
+        statusEl.className = 'khatma-status-pill behind';
+      }
     }
 
     function renderDhikrTab() {
@@ -2271,20 +2797,69 @@
         case 'close-modal-backdrop':
           if (target.id === 'settings-modal') closeSettings();
           break;
+        case 'set-planner-mode': {
+          const mode = target.dataset.mode;
+          if (mode === 'shaban' || mode === 'ramadan') {
+            state.plannerMode = mode;
+            saveState();
+            renderTodayTab();
+          }
+          break;
+        }
         case 'prev-day':
-          if (state.currentDay > 1) { state.currentDay--; saveState(); renderTodayTab(); }
+          if (state.plannerMode === 'shaban') {
+            state.shabanOffset = Math.max(-29, (state.shabanOffset || 0) - 1);
+          } else if (state.currentDay > 1) {
+            state.currentDay--;
+          }
+          saveState();
+          renderTodayTab();
           break;
         case 'next-day':
-          if (state.currentDay < 30) { state.currentDay++; saveState(); renderTodayTab(); }
+          if (state.plannerMode === 'shaban') {
+            state.shabanOffset = Math.min(0, (state.shabanOffset || 0) + 1);
+          } else if (state.currentDay < 30) {
+            state.currentDay++;
+          }
+          saveState();
+          renderTodayTab();
           break;
         case 'select-month-day': {
           const day = parseInt(target.dataset.day, 10);
           if (day >= 1 && day <= 30) {
+            state.plannerMode = 'ramadan';
             state.currentDay = day;
             state.activeTab = 'today';
             saveState();
             renderActiveTab();
           }
+          break;
+        }
+        case 'toggle-shaban-task': {
+          const id = target.dataset.id;
+          const d = getDay();
+          if (!d.shabanTasks) d.shabanTasks = {};
+          d.shabanTasks[id] = !d.shabanTasks[id];
+          feedbackTap(d.shabanTasks[id] ? 680 : 420, 14);
+          saveState();
+          renderTodayTab();
+          break;
+        }
+        case 'toggle-khatma-wird': {
+          if (getDayRelation() === 'future') { showToast('لا يمكن تسجيل ورد في يوم مستقبلي.', 'warn'); return; }
+          const id = target.dataset.id;
+          const targetK = Math.min(5, Math.max(1, state.khatmaTarget || 1));
+          const step = 4 * targetK;
+          const maxP = 604 * targetK;
+          const d = getDay();
+          if (!d.wirdDone) d.wirdDone = {};
+          d.wirdDone[id] = !d.wirdDone[id];
+          state.khatmaPage = d.wirdDone[id]
+            ? Math.min(maxP, state.khatmaPage + step)
+            : Math.max(0, state.khatmaPage - step);
+          feedbackTap(d.wirdDone[id] ? 700 : 440, 16);
+          saveState();
+          renderKhatmaTab();
           break;
         }
         case 'toggle-prayer': {
