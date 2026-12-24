@@ -456,7 +456,7 @@ const SH_TASKS=['صيام الإثنين والخميس / الأيام البي�
 const isShaban=()=>S.pm==='shaban';
 const prStore=()=>isShaban()?S.shPr:S.pr;
 const snStore=()=>isShaban()?S.shSn:S.sn;
-const setOff=()=>{off=0;returnconst d=iso(utc(S.start)+(pd-1)*DAY),t=T(d);off=({near:t.maghrib-47*6e4,adhan:t.maghrib-8e3,night:t.isha+80*6e4,noon:t.dhuhr+20*6e4})[mode]-Date.now()};
+const setOff=()=>{off=0};
 
 /* رقم الليلة: ليلة اليوم التالي تبدأ من المغرب */
 const nightNo=()=>{const d=today();return rday(d)+(now()>=T(d).maghrib?1:0)};
@@ -720,7 +720,7 @@ function refresh(){setOff();last='';view=0;sel=null;tabDay='';$('city').value=S.
 $('city').onchange=e=>{S.city=e.target.value;save();refresh()};$('start').onchange=e=>{S.start=e.target.value;save();refresh()};
 
 
-load();refresh();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+load();if(!S.pm)S.pm=rday(today())<1?'shaban':'ramadan';refresh();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }</script>
 </body>
