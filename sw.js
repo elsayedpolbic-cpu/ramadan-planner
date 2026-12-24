@@ -1,6 +1,6 @@
 // مخطط رمضان PWA — الإصدار الثالث (أداء فائق + واجهة هادئة نهارية/ليلية)
 // تم تحديث رقم الإصدار لحذف الكاش القديم تلقائياً فور الرفع على GitHub Pages
-const CACHE_VERSION = 'v3.0.0';
+const CACHE_VERSION = 'v4.0.0';
 const CACHE_NAME = `ramadan-planner-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
