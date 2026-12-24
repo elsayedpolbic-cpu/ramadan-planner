@@ -1,11 +1,12 @@
-// مخطط رمضان PWA — الإصدار الثالث (أداء فائق + واجهة هادئة نهارية/ليلية)
-// تم تحديث رقم الإصدار لحذف الكاش القديم تلقائياً فور الرفع على GitHub Pages
+// مخطط رمضان — Service Worker (v5.0.0)
 const CACHE_VERSION = 'v5.0.0';
 const CACHE_NAME = `ramadan-planner-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
   './',
   './index.html',
+  './prayers.js',
+  './adhkar.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -32,23 +33,11 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+
+  // عدم تخزين طلبات Google Analytics
   if (url.hostname.includes('googletagmanager.com') || url.hostname.includes('google-analytics.com')) return;
 
-  if (url.hostname.includes('api.aladhan.com')) {
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(request))
-    );
-    return;
-  }
-
+  // صفحات HTML: الشبكة أولاً مع fallback للكاش أوفلاين
   if (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith(
       fetch(request)
@@ -64,6 +53,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // الملفات المحلية والخطوط: Cache-First مع تحديث بالخلفية
   event.respondWith(
     caches.match(request).then((cached) => {
       const net = fetch(request)
