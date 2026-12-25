@@ -1,6 +1,6 @@
-// مخطط رمضان الذكي PWA — الإصدار السابع (v7.0.0)
+// مخطط رمضان الذكي PWA — الإصدار السابع (v7.1.0)
 // يحذف الكاش القديم تلقائياً فور التحديث ويدعم تنبيه التحديث داخل التطبيق
-const CACHE_VERSION = 'v7.0.0';
+const CACHE_VERSION = 'v7.1.0';
 const CACHE_NAME = `ramadan-planner-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [

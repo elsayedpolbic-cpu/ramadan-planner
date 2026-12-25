@@ -88,7 +88,8 @@
       font-size: 15px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-y: auto;
     }
     button, a, select, input, [data-action] {
       touch-action: manipulation;
@@ -1634,8 +1635,9 @@
   
 /* ============== V7: NATIVE PWA POLISH, SIMPLIFIED UI & NEW FEATURES ============== */
 html, body {
-  overscroll-behavior-y: none;
-  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: auto;
+  height: auto;
+  min-height: 100%;
 }
 .num, .hero-clock-v5 {
   font-variant-numeric: tabular-nums;
@@ -1725,7 +1727,7 @@ html, body {
   border: 1px solid rgba(217, 119, 6, 0.28);
   background: linear-gradient(135deg, rgba(6, 78, 59, 0.07), rgba(217, 119, 6, 0.09));
 }
-body.night-mode .focus-now-card {
+html[data-theme="dark"] .focus-now-card {
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.12));
   border-color: rgba(245, 158, 11, 0.32);
 }
@@ -1743,7 +1745,7 @@ body.night-mode .focus-now-card {
   align-items: center;
   gap: 5px;
 }
-body.night-mode .focus-now-eyebrow { color: #FBBF24; }
+html[data-theme="dark"] .focus-now-eyebrow { color: #FBBF24; }
 .focus-now-title {
   font-size: 14px;
   font-weight: 800;
@@ -1765,7 +1767,7 @@ body.night-mode .focus-now-eyebrow { color: #FBBF24; }
   font-weight: 800;
   cursor: pointer;
 }
-body.night-mode .focus-now-cta {
+html[data-theme="dark"] .focus-now-cta {
   background: #D97706;
   color: #071A17;
 }
@@ -1799,7 +1801,7 @@ body.night-mode .focus-now-cta {
   border-color: #D97706;
   color: #B45309;
 }
-body.night-mode .excuse-btn.active {
+html[data-theme="dark"] .excuse-btn.active {
   color: #FDE68A;
   background: rgba(245, 158, 11, 0.22);
 }
@@ -1924,7 +1926,7 @@ body.night-mode .excuse-btn.active {
   border-color: var(--primary, #064E3B);
   background: rgba(6, 78, 59, 0.08);
 }
-body.night-mode .city-item-btn.active {
+html[data-theme="dark"] .city-item-btn.active {
   border-color: #F59E0B;
   background: rgba(245, 158, 11, 0.14);
 }
@@ -1964,7 +1966,7 @@ body.night-mode .city-item-btn.active {
   border-color: var(--primary, #064E3B);
   color: #fff;
 }
-body.night-mode .mood-chip.active {
+html[data-theme="dark"] .mood-chip.active {
   background: #D97706;
   border-color: #D97706;
   color: #071A17;
@@ -2057,7 +2059,7 @@ body.night-mode .mood-chip.active {
   border: 1px solid rgba(16, 185, 129, 0.35);
   background: rgba(6, 78, 59, 0.08);
 }
-body.night-mode .install-banner {
+html[data-theme="dark"] .install-banner {
   background: rgba(16, 185, 129, 0.14);
 }
 .install-banner.show { display: flex; }
@@ -2104,6 +2106,489 @@ body.night-mode .install-banner {
 .onboard-title { font-size: 17px; font-weight: 800; color: var(--text); margin: 0 0 6px; }
 .onboard-desc { font-size: 13px; color: var(--text-muted); margin: 0 0 14px; line-height: 1.6; }
 
+  
+/* ============== V7.1: MODERN MINIMALIST REDESIGN + DESKTOP WEB LAYOUT + PRIORITY 4 ============== */
+:root {
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-subtle: #F2EFE9;
+  --surface-warm: #FCFBF8;
+  --border: rgba(6, 78, 59, 0.09);
+  --border-strong: rgba(6, 78, 59, 0.18);
+  --text: #0C2620;
+  --text-secondary: #2C4A42;
+  --text-muted: #607871;
+  --royal: #064E3B;
+  --royal-deep: #0B6B5C;
+  --royal-soft: #EAF5F1;
+  --royal-border: #BDE0D5;
+  --gold: #C88A1A;
+  --gold-bright: #EAB308;
+  --gold-soft: #FDF6E7;
+  --gold-border: #EED191;
+  --gold-text: #8A5406;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-card: 0 4px 22px rgba(6, 78, 59, 0.045);
+}
+
+html[data-theme="dark"] {
+  --bg: #071412;
+  --surface: #0E211D;
+  --surface-subtle: #142D28;
+  --surface-warm: #112722;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #F4F1EA;
+  --text-secondary: #C6DBD4;
+  --text-muted: #84A69D;
+  --royal: #10B981;
+  --royal-deep: #064E3B;
+  --royal-soft: rgba(16, 185, 129, 0.12);
+  --royal-border: rgba(16, 185, 129, 0.28);
+  --gold: #EAB348;
+  --gold-bright: #FBBF24;
+  --gold-soft: rgba(234, 179, 72, 0.12);
+  --gold-border: rgba(234, 179, 72, 0.35);
+  --gold-text: #FDE68A;
+  --nav-bg: rgba(14, 33, 29, 0.96);
+  --shadow-card: 0 6px 26px rgba(0, 0, 0, 0.28);
+}
+
+/* Smooth mobile scroll & clean shell */
+.app-shell {
+  max-width: 100%;
+  min-height: 100dvh;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  overflow-x: clip;
+}
+.main-content {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 14px 16px 24px;
+  touch-action: pan-y;
+}
+
+/* Airy minimalist cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+.card-tight { padding: 16px 18px; }
+.section-head { margin-bottom: 14px; }
+.section-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+
+/* Serene Minimalist Hero (Pillars-inspired — zero visual clutter) */
+.full-bleed-hero {
+  border-radius: 24px !important;
+  margin: 0 0 14px !important;
+  padding: 20px 18px 18px !important;
+  background: linear-gradient(145deg, #064E3B 0%, #0A6353 60%, #0D7362 100%) !important;
+  box-shadow: 0 12px 32px rgba(6, 78, 59, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"] .full-bleed-hero {
+  background: linear-gradient(145deg, #0B2D26 0%, #0F3D34 65%, #12483E 100%) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+.hero-sky-decor, .mosque-skyline {
+  display: none !important;
+}
+.hero-center-box {
+  padding: 8px 0 2px !important;
+}
+.hero-clock-v5 {
+  font-size: 40px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 4px 0 6px !important;
+}
+.hero-mini-pills {
+  margin-top: 10px !important;
+  gap: 8px !important;
+}
+.hero-pill-item {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+}
+
+/* Modern Spacious Prayer Cards (replaces cramped 6-column arches!) */
+.arch-prayers-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+.arch-prayer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-warm);
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.arch-prayer-col.done {
+  background: var(--royal-soft);
+  border-color: var(--royal-border);
+}
+.arch-prayer-col.locked {
+  opacity: 0.56;
+  background: var(--surface-subtle);
+}
+.arch-window-btn {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100%;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  gap: 8px;
+}
+.arch-svg-wrap { display: none !important; }
+.prayer-v71-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.arch-p-name {
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+}
+.arch-p-time {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--text-muted) !important;
+}
+.prayer-v71-check {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: transparent;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+.arch-prayer-col.done .prayer-v71-check {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: #fff;
+}
+.jamaah-sq-btn {
+  align-self: flex-start;
+  height: auto !important;
+  width: auto !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-muted) !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+}
+.jamaah-sq-btn.active {
+  background: var(--gold-soft) !important;
+  border-color: var(--gold-border) !important;
+  color: var(--gold-text) !important;
+}
+.night-prayers-row {
+  margin-top: 10px !important;
+  gap: 10px !important;
+}
+.night-arch-btn {
+  border-radius: 14px !important;
+  padding: 11px 13px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface-warm) !important;
+}
+.night-arch-btn.done {
+  background: var(--royal-soft) !important;
+  border-color: var(--royal-border) !important;
+}
+
+/* Floating Pill Bottom Nav on Mobile */
+.bottom-nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  max-width: 560px;
+  margin: 0 auto;
+  border-radius: 22px;
+  border: 1px solid var(--border-strong);
+  background: var(--nav-bg);
+  box-shadow: 0 10px 30px rgba(6, 78, 59, 0.14);
+  padding: 6px 8px !important;
+}
+html[data-theme="dark"] .bottom-nav {
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+}
+.bottom-nav .nav-btn {
+  border-radius: 15px;
+  padding: 6px 4px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.bottom-nav .nav-btn.active {
+  background: var(--royal-soft);
+  color: var(--royal);
+}
+.bottom-nav .nav-btn.active::before { display: none !important; }
+
+/* Desktop Sidebar (Hidden on Mobile, Fixed Right on >= 900px) */
+.desktop-sidebar { display: none; }
+.desktop-grid-2 { display: block; }
+
+@media (min-width: 900px) {
+  .app-shell {
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 32px;
+  }
+  .top-header, .bottom-nav {
+    display: none !important;
+  }
+  .desktop-sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 260px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 22px 16px;
+    z-index: 40;
+    overflow-y: auto;
+    gap: 16px;
+  }
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px;
+  }
+  .sidebar-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #064E3B, #0F766E);
+    color: #FDE68A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .sidebar-brand-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .sidebar-brand-sub { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+  .sidebar-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sidebar-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-align: right;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .sidebar-btn:hover { background: var(--surface-subtle); }
+  .sidebar-btn.active {
+    background: var(--royal-soft);
+    color: var(--royal);
+    font-weight: 800;
+  }
+  .sidebar-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+  }
+  .sidebar-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .main-content {
+    margin-right: 260px;
+    margin-left: auto;
+    width: calc(100% - 260px);
+    max-width: 1140px;
+    padding: 28px 34px 40px;
+  }
+  .desktop-grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .arch-prayers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .modal-backdrop {
+    align-items: center !important;
+    padding: 24px !important;
+  }
+  .modal-sheet {
+    border-radius: 22px !important;
+    max-width: 520px;
+  }
+}
+
+/* Header Quick Tools (Qibla + Share) */
+.quick-tools-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.quick-tool-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: var(--shadow-card);
+}
+.quick-tool-pill:active { transform: scale(0.98); }
+
+/* Last 10 Nights Card */
+.last10-card {
+  border-color: var(--gold-border) !important;
+  background: linear-gradient(145deg, var(--surface), var(--gold-soft)) !important;
+}
+.last10-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Qibla Compass UI */
+.qibla-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 6px;
+}
+.qibla-compass-svg {
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+}
+.qibla-needle-group {
+  transform-origin: 110px 110px;
+  transition: transform 0.2s ease-out;
+}
+.qibla-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Canvas Share Card Modal */
+.share-preview-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 12px;
+}
+#share-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* Fullscreen Blind Tasbih Overlay */
+.blind-tasbih-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: linear-gradient(160deg, #052E24 0%, #064E3B 55%, #0B3A2E 100%);
+  color: #FEF3C7;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) 20px calc(28px + env(safe-area-inset-bottom, 0px));
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.blind-tasbih-overlay.open { display: flex; }
+.blind-tasbih-count {
+  font-size: 86px;
+  font-weight: 800;
+  line-height: 1;
+  color: #FDE68A;
+  font-variant-numeric: tabular-nums;
+}
+.blind-tasbih-hint {
+  font-size: 13px;
+  opacity: 0.78;
+  text-align: center;
+}
+
+/* Zakat al-Fitr Calculator */
+.stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stepper-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQCHS8T7W0"></script>
   <script>
@@ -2127,6 +2612,39 @@ body.night-mode .install-banner {
 </head>
 <body>
   <div id="app-root" class="app-shell">
+    <!-- Desktop / Laptop RTL Navigation Sidebar (>= 900px) -->
+    <aside class="desktop-sidebar" aria-label="القائمة الجانبية للكمبيوتر">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo" aria-hidden="true">☪</div>
+        <div>
+          <div class="sidebar-brand-title">مخطط رمضان الذكي</div>
+          <div id="sidebar-hijri-text" class="sidebar-brand-sub">التاريخ الهجري</div>
+        </div>
+      </div>
+      <div class="sidebar-meta-row">
+        <button type="button" id="sidebar-mode-pill" class="mode-pill-btn" data-action="toggle-planner-mode" style="color:var(--gold-text);background:var(--gold-soft);border-color:var(--gold-border);">
+          <span id="sidebar-mode-label">شعبان</span>
+        </button>
+        <button type="button" class="city-pill" data-action="open-city-modal" title="تغيير المدينة">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="sidebar-city-name">القاهرة</span>
+        </button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-btn active" data-action="switch-tab" data-tab="today"><span>اليوم والصلوات</span></button>
+        <button type="button" class="sidebar-btn" data-action="switch-tab" data-tab="khatma"><span>خطة الختمة</span></button>
+        <button type="button" class="sidebar-btn" data-action="switch-tab" data-tab="dhikr"><span>الأذكار والسبحة</span></button>
+        <button type="button" class="sidebar-btn" data-action="switch-tab" data-tab="sadaqah"><span>الصدقة وزكاة الفطر</span></button>
+        <button type="button" class="sidebar-btn" data-action="switch-tab" data-tab="month"><span>الشهر والقضاء</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-foot">
+        <button type="button" class="sidebar-btn" data-action="open-qibla-modal"><span>بوصلة القبلة</span></button>
+        <button type="button" class="sidebar-btn" data-action="open-share-card"><span>بطاقة الإنجاز (صورة)</span></button>
+        <button type="button" class="sidebar-btn" data-action="open-settings"><span>الإعدادات والنسخ الاحتياطي</span></button>
+      </div>
+    </aside>
     <!-- Single-row Compact Header -->
     <header class="top-header">
       <div class="header-hijri">
@@ -2150,6 +2668,8 @@ body.night-mode .install-banner {
     <main class="main-content">
       <!-- TAB 1: TODAY -->
       <section id="tab-today" class="tab-panel active">
+        <div class="desktop-grid-2">
+          <div class="desktop-col-primary">
         <!-- Full-bleed Royal Mosque Hero -->
         <div class="full-bleed-hero">
           <div class="hero-top-meta">
@@ -2261,6 +2781,28 @@ body.night-mode .install-banner {
         <!-- Contextual Smart Focus Card ("ماذا أفعل الآن؟") -->
         <div id="smart-focus-card" class="focus-now-card"></div>
 
+        <!-- Quick Tools Strip (Qibla + Share Card) -->
+        <div class="quick-tools-strip">
+          <button type="button" class="quick-tool-pill" data-action="open-qibla-modal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>بوصلة القبلة</span>
+          </button>
+          <button type="button" class="quick-tool-pill" data-action="open-share-card">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span>بطاقة إنجاز</span>
+          </button>
+        </div>
+          </div>
+          <div class="desktop-col-secondary">
+        <!-- Last 10 Nights Focus Card (Auto-visible on Ramadan Days 20–30) -->
+        <div id="last10-card" class="card card-tight last10-card" style="display:none;">
+          <div class="section-head">
+            <h2 class="section-title">✦ مهام العشر الأواخر</h2>
+            <span id="last10-badge" class="badge badge-gold">العشر الأواخر</span>
+          </div>
+          <div id="last10-list" class="last10-list"></div>
+        </div>
+
         <!-- Horizontal 6-Arch Prayers + Night Row -->
         <div class="card card-tight">
           <div class="section-head">
@@ -2301,6 +2843,8 @@ body.night-mode .install-banner {
             <span id="shaban-tasks-badge" class="badge badge-gold num">0 / 5</span>
           </div>
           <div id="shaban-tasks-list" class="shaban-task-list"></div>
+        </div>
+          </div>
         </div>
       </section>
 
@@ -2429,7 +2973,15 @@ body.night-mode .install-banner {
                 </button>
               </div>
               <div class="chip-wrap" id="tasbih-chips" style="justify-content:center;"></div>
-              <button type="button" class="btn btn-sm" data-action="reset-tasbih">تصفير العداد</button>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button type="button" class="btn btn-sm btn-primary" data-action="open-blind-tasbih">وضع ملء الشاشة (بدون نظر)</button>
+                <button type="button" class="btn btn-sm" data-action="reset-tasbih">تصفير العداد</button>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap;">
+                <input type="text" id="custom-dhikr-name" class="input-field" style="flex:2;min-width:130px;" placeholder="أضف ذكراً مخصصاً..." />
+                <input type="number" id="custom-dhikr-target" class="input-field num" style="width:76px;" value="33" min="1" max="10000" aria-label="العدد المستهدف" />
+                <button type="button" class="btn btn-sm btn-gold" data-action="add-custom-dhikr">+ إضافة</button>
+              </div>
             </div>
           </div>
 
@@ -2542,6 +3094,29 @@ body.night-mode .install-banner {
             <span id="sadaqah-deed-badge" class="badge">رسالة اليوم</span>
           </div>
           <div id="sadaqah-deed-envelope"></div>
+        </div>
+
+        <!-- Zakat al-Fitr Calculator -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">حاسبة زكاة الفطر</h2>
+            <span id="zakat-total-badge" class="badge badge-gold num">0</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+            <div>
+              <span class="setting-label">عدد أفراد الأسرة</span>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" data-action="zakat-step-members" data-delta="-1">−</button>
+                <strong id="zakat-members-val" class="num" style="min-width:28px;text-align:center;font-size:16px;">1</strong>
+                <button type="button" class="stepper-btn" data-action="zakat-step-members" data-delta="1">+</button>
+              </div>
+            </div>
+            <div>
+              <label class="setting-label" for="zakat-per-person">قيمة الفرد الواحد</label>
+              <input type="number" id="zakat-per-person" class="input-field num" min="1" value="35" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" data-action="add-zakat-to-jar">إضافة إجمالي الزكاة إلى حصالة الصدقة ✓</button>
         </div>
       </section>
 
@@ -2791,6 +3366,79 @@ body.night-mode .install-banner {
       <button type="button" class="btn btn-sm btn-gold" data-action="apply-sw-update">تحديث الآن</button>
     </div>
 
+    <!-- Qibla Compass Bottom Sheet -->
+    <div id="qibla-modal" class="modal-backdrop" data-action="close-modal-backdrop">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 class="section-title">بوصلة القبلة الأوفلاين</h2>
+          <button type="button" class="icon-btn" data-action="close-qibla-modal" aria-label="إغلاق">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="qibla-stage">
+          <svg class="qibla-compass-svg" viewBox="0 0 220 220" aria-label="بوصلة اتجاه القبلة">
+            <circle cx="110" cy="110" r="98" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="2" />
+            <circle cx="110" cy="110" r="84" fill="none" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="3 4" />
+            <text x="110" y="26" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-weight="800">ش</text>
+            <text x="110" y="202" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">ج</text>
+            <text x="198" y="114" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">ق</text>
+            <text x="22" y="114" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">غ</text>
+            <g id="qibla-needle" class="qibla-needle-group">
+              <path d="M110 34 L120 110 L110 100 L100 110 Z" fill="#064E3B" stroke="#D97706" stroke-width="1.5" />
+              <path d="M110 182 L117 110 L110 118 L103 110 Z" fill="var(--border-strong)" opacity="0.6" />
+              <rect x="103" y="26" width="14" height="14" rx="2.5" fill="#111827" stroke="#FBBF24" stroke-width="1.5" />
+            </g>
+            <circle cx="110" cy="110" r="7" fill="#D97706" stroke="#fff" stroke-width="2" />
+          </svg>
+          <div class="qibla-stats">
+            <div class="stat-box"><span id="qibla-deg-val" class="stat-val num">--°</span><span class="stat-lbl">زاوية القبلة من الشمال</span></div>
+            <div class="stat-box"><span id="qibla-dist-val" class="stat-val num">-- كم</span><span class="stat-lbl">المسافة إلى الكعبة</span></div>
+          </div>
+          <div id="qibla-sensor-note" style="font-size:12px;color:var(--text-muted);text-align:center;line-height:1.5;">تُحسب الزاوية تلقائياً من مدينتك المختارة أو GPS.</div>
+          <button type="button" class="btn btn-primary btn-full" data-action="enable-compass-sensor">تفعيل البوصلة الحية بالهاتف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shareable Achievement / Dua Canvas Card Bottom Sheet -->
+    <div id="share-card-modal" class="modal-backdrop" data-action="close-modal-backdrop">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 class="section-title">بطاقة إنجاز للمشاركة (صورة)</h2>
+          <button type="button" class="icon-btn" data-action="close-share-card" aria-label="إغلاق">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="seg-bar" id="share-card-type-bar" style="margin-bottom:8px;">
+          <button type="button" class="seg-btn active" data-action="set-share-type" data-type="summary">إنجاز اليوم</button>
+          <button type="button" class="seg-btn" data-action="set-share-type" data-type="khatma">تقدم الختمة</button>
+          <button type="button" class="seg-btn" data-action="set-share-type" data-type="dua">دعاء اليوم</button>
+        </div>
+        <div class="share-preview-wrap">
+          <canvas id="share-canvas" width="1080" height="1080"></canvas>
+        </div>
+        <div class="row-2">
+          <button type="button" class="btn btn-primary" data-action="download-share-card">تحميل الصورة PNG</button>
+          <button type="button" class="btn btn-gold" data-action="native-share-card">مشاركة الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Blind Tasbih Overlay (Touch-Anywhere) -->
+    <div id="blind-tasbih-overlay" class="blind-tasbih-overlay" data-action="tap-blind-tasbih">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+        <span id="blind-tasbih-name" style="font-size:18px;font-weight:800;">سبحان الله</span>
+        <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" data-action="close-blind-tasbih">إغلاق</button>
+      </div>
+      <div style="text-align:center;">
+        <div id="blind-tasbih-count" class="blind-tasbih-count">0</div>
+        <div id="blind-tasbih-target" style="font-size:16px;opacity:0.85;margin-top:6px;" class="num">الهدف: 100</div>
+      </div>
+      <div class="blind-tasbih-hint">اضغط في أي مكان على الشاشة للتسبيح • اهتزاز مميز عند كل 33 تسبيحة</div>
+    </div>
+
     <!-- Toast Container -->
     <div id="toast-host" class="toast-host" aria-live="polite"></div>
   </div>
@@ -2837,6 +3485,15 @@ body.night-mode .install-banner {
       paris:       { name: 'باريس',           arCountry: 'فرنسا',      en: 'Paris',        country: 'France',         method: 12, currency: '€',    fallback: { Fajr: '06:10', Sunrise: '07:55', Dhuhr: '13:05', Asr: '15:55', Maghrib: '18:15', Isha: '19:50' } },
       newyork:     { name: 'نيويورك',         arCountry: 'أمريكا',     en: 'New York',     country: 'United States',  method: 2,  currency: '$',    fallback: { Fajr: '05:25', Sunrise: '06:55', Dhuhr: '12:10', Asr: '15:20', Maghrib: '17:35', Isha: '18:55' } }
     };
+
+    const CITY_COORDS = {"cairo": [30.0444, 31.2357], "alexandria": [31.2001, 29.9187], "giza": [30.0131, 31.2089], "mansoura": [31.0409, 31.3785], "tanta": [30.7865, 31.0004], "zagazig": [30.5877, 31.502], "portsaid": [31.2653, 32.3019], "ismailia": [30.5965, 32.2715], "asyut": [27.1809, 31.1837], "aswan": [24.0889, 32.8998], "sharm": [27.9158, 34.33], "makkah": [21.4225, 39.8262], "madinah": [24.5247, 39.5692], "riyadh": [24.7136, 46.6753], "jeddah": [21.4858, 39.1925], "dammam": [26.4207, 50.0888], "dubai": [25.2048, 55.2708], "abudhabi": [24.4539, 54.3773], "kuwait": [29.3759, 47.9774], "doha": [25.2854, 51.531], "manama": [26.2285, 50.586], "muscat": [23.588, 58.3829], "amman": [31.9454, 35.9284], "jerusalem": [31.7683, 35.2137], "beirut": [33.8938, 35.5018], "damascus": [33.5138, 36.2765], "baghdad": [33.3152, 44.3661], "casablanca": [33.5731, -7.5898], "rabat": [34.0209, -6.8416], "algiers": [36.7538, 3.0588], "tunis": [36.8065, 10.1815], "tripoli": [32.8872, 13.1913], "khartoum": [15.5007, 32.5599], "sanaa": [15.3694, 44.191], "istanbul": [41.0082, 28.9784], "london": [51.5074, -0.1278], "paris": [48.8566, 2.3522], "newyork": [40.7128, -74.006]};
+    const LAST10_TASKS = [
+      { id: 'qiyam_l10', name: 'قيام الليل والتهجد بسكينة' },
+      { id: 'afw_dua', name: 'الإكثار من «اللهم إنك عفو تحب العفو فاعفُ عني»' },
+      { id: 'night_sadaqah', name: 'صدقة الليلة (ولو بمبلغ يسير)' },
+      { id: 'jame_dua', name: 'دعاء جامع لنفسي وأهلي والمسلمين' },
+      { id: 'sahar_quran', name: 'قراءة وتدبّر ورد من القرآن في وقت السحر' }
+    ];
 
     const PRAYERS = [
       { id: 'fajr',     name: 'الفجر',     key: 'Fajr',    isNight: false, hasJamaah: true },
@@ -3604,11 +4261,17 @@ body.night-mode .install-banner {
       document.getElementById('header-city-name').textContent = getActiveCityDisplayName();
       const modePill = document.getElementById('header-mode-pill');
       const modeLbl = document.getElementById('header-mode-label');
+      const isRam = state.plannerMode === 'ramadan';
       if (modePill && modeLbl) {
-        const isRam = state.plannerMode === 'ramadan';
         modeLbl.textContent = isRam ? 'رمضان' : 'شعبان';
         modePill.classList.toggle('is-ramadan', isRam);
       }
+      const sbHijri = document.getElementById('sidebar-hijri-text');
+      const sbCity = document.getElementById('sidebar-city-name');
+      const sbMode = document.getElementById('sidebar-mode-label');
+      if (sbHijri) sbHijri.textContent = rStat.todayHijri.arFormatted;
+      if (sbCity) sbCity.textContent = getActiveCityDisplayName();
+      if (sbMode) sbMode.textContent = isRam ? 'شهر رمضان' : 'وضع شعبان';
       updateDaylightArc();
 
       const statusEl = document.getElementById('ramadan-status-text');
@@ -3692,9 +4355,11 @@ body.night-mode .install-banner {
         return `
           <div class="arch-prayer-col ${status}">
             <button type="button" class="arch-window-btn" data-action="toggle-prayer" data-id="${p.id}">
-              <span class="arch-svg-wrap">${buildArchSVG(status)}</span>
-              <span class="arch-p-name">${p.name}</span>
-              <span class="arch-p-time num">${shortTime}</span>
+              <span class="prayer-v71-main">
+                <span class="arch-p-name">${p.name}</span>
+                <span class="arch-p-time num">${shortTime}</span>
+              </span>
+              <span class="prayer-v71-check" aria-hidden="true">${done ? '✓' : (!lock.unlocked ? '🔒' : '')}</span>
             </button>
             <button type="button" class="jamaah-sq-btn ${jamaah ? 'active' : ''}" data-action="toggle-jamaah" data-id="${p.id}" ${!lock.unlocked ? 'disabled' : ''} title="صلاة الجماعة">
               ${SVG_PEOPLE_3}<span>جماعة</span>
@@ -3748,6 +4413,25 @@ body.night-mode .install-banner {
         `;
       }).join('');
       document.getElementById('sunnah-counter-badge').textContent = `${rawatibRakahs} من 12 ركعة${duhaDone ? ' + الضحى' : ''}`;
+
+      // Last 10 Nights Focus Card (auto-visible on Ramadan days 20–30)
+      const l10Card = document.getElementById('last10-card');
+      if (l10Card) {
+        const showL10 = !isShaban && state.currentDay >= 20;
+        l10Card.style.display = showL10 ? 'block' : 'none';
+        if (showL10) {
+          if (!d.last10Tasks) d.last10Tasks = {};
+          const isOdd = state.currentDay >= 21 && state.currentDay % 2 === 1;
+          const doneL10 = LAST10_TASKS.filter(t => d.last10Tasks[t.id]).length;
+          document.getElementById('last10-badge').textContent = isOdd ? `ليلة وترية ★ (${doneL10}/${LAST10_TASKS.length})` : `${doneL10} / ${LAST10_TASKS.length}`;
+          document.getElementById('last10-list').innerHTML = LAST10_TASKS.map(t => `
+            <button type="button" class="shaban-task-btn ${d.last10Tasks[t.id] ? 'done' : ''}" data-action="toggle-last10-task" data-id="${t.id}">
+              <span class="check-circle" style="${d.last10Tasks[t.id] ? 'background:#D97706;border-color:#D97706;color:#fff;' : ''}">${d.last10Tasks[t.id] ? SVG_CHECK : ''}</span>
+              <span>${t.name}</span>
+            </button>
+          `).join('');
+        }
+      }
 
       // Shaban Training Card (only in Shaban mode)
       const shabanCard = document.getElementById('shaban-training-card');
@@ -4133,6 +4817,7 @@ body.night-mode .install-banner {
       const pct = Math.min(100, Math.round((total / Math.max(1, state.sadaqahGoal)) * 100));
 
       document.getElementById('sadaqah-goal-badge').textContent = `الهدف: ${state.sadaqahGoal} ${cur}`;
+      renderZakatFitrUI();
       document.getElementById('sadaqah-today-val').textContent = `${todayAmt} ${cur}`;
       document.getElementById('sadaqah-total-val').textContent = `${total} ${cur}`;
       document.getElementById('sadaqah-pct-val').textContent = `${pct}%`;
@@ -4348,7 +5033,7 @@ body.night-mode .install-banner {
       document.querySelectorAll('.tab-panel').forEach(p => {
         p.classList.toggle('active', p.id === `tab-${state.activeTab}`);
       });
-      document.querySelectorAll('.bottom-nav .nav-btn').forEach(b => {
+      document.querySelectorAll('.bottom-nav .nav-btn, .desktop-sidebar .sidebar-btn[data-tab]').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === state.activeTab);
       });
 
@@ -4361,6 +5046,252 @@ body.night-mode .install-banner {
     }
 
     // ===================== ACTIONS & SINGLE EVENT DELEGATION =====================
+
+    // ===================== V7.1 PRIORITY 4 FEATURES =====================
+    // 1. Offline Qibla Compass (Great-Circle Bearing + Haversine Distance + Live Sensor)
+    let qiblaBearingDeg = 136;
+    let compassActive = false;
+    function getCoordsForQibla() {
+      if (state.city === 'gps' && state.gpsCoords) return [state.gpsCoords.lat, state.gpsCoords.lon];
+      return CITY_COORDS[state.city] || CITY_COORDS.cairo;
+    }
+    function computeQiblaInfo() {
+      const [lat1, lon1] = getCoordsForQibla();
+      const lat2 = 21.4225, lon2 = 39.8262;
+      const toRad = d => d * Math.PI / 180;
+      const toDeg = r => r * 180 / Math.PI;
+      const dLon = toRad(lon2 - lon1);
+      const y = Math.sin(dLon) * Math.cos(toRad(lat2));
+      const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
+      const bearing = (toDeg(Math.atan2(y, x)) + 360) % 360;
+      const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      const distKm = Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      return { bearing: Math.round(bearing), distKm };
+    }
+    function openQiblaModal() {
+      const info = computeQiblaInfo();
+      qiblaBearingDeg = info.bearing;
+      const degEl = document.getElementById('qibla-deg-val');
+      const distEl = document.getElementById('qibla-dist-val');
+      const needle = document.getElementById('qibla-needle');
+      if (degEl) degEl.textContent = `${info.bearing}°`;
+      if (distEl) distEl.textContent = `${info.distKm.toLocaleString('en-US')} كم`;
+      if (needle) needle.style.transform = `rotate(${info.bearing}deg)`;
+      document.getElementById('qibla-modal')?.classList.add('open');
+    }
+    function closeQiblaModal() {
+      document.getElementById('qibla-modal')?.classList.remove('open');
+    }
+    function handleOrientationEvent(e) {
+      let heading = null;
+      if (typeof e.webkitCompassHeading === 'number') heading = e.webkitCompassHeading;
+      else if (typeof e.alpha === 'number') heading = (360 - e.alpha) % 360;
+      if (heading !== null) {
+        const rel = (qiblaBearingDeg - heading + 360) % 360;
+        const needle = document.getElementById('qibla-needle');
+        if (needle) needle.style.transform = `rotate(${rel.toFixed(1)}deg)`;
+        const note = document.getElementById('qibla-sensor-note');
+        if (note) note.textContent = `البوصلة الحية مفعّلة ✓ — وجّه السهم نحو رمز الكعبة (${Math.round(rel)}°)`;
+      }
+    }
+    function enableCompassSensor() {
+      if (compassActive) return;
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission().then(res => {
+          if (res === 'granted') {
+            window.addEventListener('deviceorientation', handleOrientationEvent, true);
+            compassActive = true;
+            showToast('تم تفعيل البوصلة الحية ✓', 'success');
+          } else showToast('لم يتم منح إذن البوصلة.', 'warn');
+        }).catch(() => showToast('تعذر تفعيل مستشعر البوصلة على هذا الجهاز.', 'warn'));
+      } else if ('DeviceOrientationEvent' in window) {
+        window.addEventListener('deviceorientation', handleOrientationEvent, true);
+        compassActive = true;
+        showToast('تم تفعيل البوصلة الحية (حرّك الهاتف أفقياً)', 'success');
+      } else {
+        showToast('هذا الجهاز لا يدعم مستشعر البوصلة — استخدم الزاوية المعروضة.', 'info');
+      }
+    }
+
+    // 2. HTML5 Canvas Shareable Progress / Dua Card (1080x1080 Offline)
+    let activeShareCardType = 'summary';
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let cy = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, cy);
+          line = words[i] + ' ';
+          cy += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line.trim()) ctx.fillText(line.trim(), x, cy);
+    }
+    function renderShareCanvas() {
+      const canvas = document.getElementById('share-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1080;
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#042F24');
+      grad.addColorStop(0.55, '#064E3B');
+      grad.addColorStop(1, '#0B3B2E');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Golden Andalusian frame
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.25)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(68, 68, W - 136, H - 136);
+
+      // Header
+      const rStat = computeRamadanStatus(state.hijriOffset);
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = 'bold 42px Tajawal, sans-serif';
+      ctx.fillText('مخطط رمضان الذكي', W / 2, 160);
+      ctx.fillStyle = 'rgba(236, 253, 245, 0.8)';
+      ctx.font = '600 30px Tajawal, sans-serif';
+      ctx.fillText(`${rStat.todayHijri.arFormatted}  •  ${getActiveCityDisplayName()}`, W / 2, 215);
+
+      if (activeShareCardType === 'summary') {
+        const prog = computeSmartDayProgress();
+        const totalTasbih = Object.values(state.tasbihCounts || {}).reduce((a, b) => a + (b || 0), 0);
+        const juz = Math.min(30, Math.floor((state.khatmaPage || 0) / 20) + 1);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 148px Tajawal, sans-serif';
+        ctx.fillText(`${prog.pct}%`, W / 2, 470);
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = 'bold 42px Tajawal, sans-serif';
+        ctx.fillText(prog.excused ? 'سلسلتك محفوظة (وضع العذر)' : 'إنجاز اليوم من الصلوات', W / 2, 545);
+
+        // 3 stat boxes
+        const stats = [
+          { lbl: 'صفحة الختمة', val: `${state.khatmaPage || 0}` },
+          { lbl: 'الجزء الحالي', val: `${juz}` },
+          { lbl: 'التسبيحات', val: `${totalTasbih}` }
+        ];
+        stats.forEach((s, idx) => {
+          const bx = 135 + idx * 285;
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          ctx.fillRect(bx, 640, 240, 175);
+          ctx.strokeStyle = 'rgba(245,158,11,0.35)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(bx, 640, 240, 175);
+          ctx.fillStyle = '#FDE68A';
+          ctx.font = 'bold 54px Tajawal, sans-serif';
+          ctx.fillText(s.val, bx + 120, 725);
+          ctx.fillStyle = '#E6F4F0';
+          ctx.font = '600 28px Tajawal, sans-serif';
+          ctx.fillText(s.lbl, bx + 120, 780);
+        });
+      } else if (activeShareCardType === 'khatma') {
+        const target = Math.max(1, state.khatmaTarget || 1);
+        const totalP = 604 * target;
+        const pct = Math.min(100, Math.round(((state.khatmaPage || 0) / totalP) * 100));
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 46px Tajawal, sans-serif';
+        ctx.fillText('تقدم ختمة القرآن الكريم', W / 2, 360);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 140px Tajawal, sans-serif';
+        ctx.fillText(`${pct}%`, W / 2, 535);
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = '700 38px Tajawal, sans-serif';
+        ctx.fillText(`الصفحة ${state.khatmaPage || 0} من ${totalP}`, W / 2, 625);
+        // Progress bar
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        ctx.fillRect(160, 690, W - 320, 32);
+        ctx.fillStyle = '#F59E0B';
+        ctx.fillRect(160, 690, Math.max(16, (W - 320) * (pct / 100)), 32);
+      } else {
+        const allD = getAllDuasFlat();
+        const pick = allD[Math.abs((state.currentDay || 1) - 1) % allD.length];
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = 'bold 38px Tajawal, sans-serif';
+        ctx.fillText('دعاء من «مختصر النصيحة»', W / 2, 340);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '48px Amiri, Georgia, serif';
+        wrapCanvasText(ctx, pick ? pick.text : 'اللهم إنك عفو تحب العفو فاعف عني.', W / 2, 460, 820, 82);
+        if (pick?.ref) {
+          ctx.fillStyle = 'rgba(253, 230, 138, 0.85)';
+          ctx.font = '600 28px Tajawal, sans-serif';
+          ctx.fillText(pick.ref, W / 2, 830);
+        }
+      }
+
+      // Footer
+      ctx.fillStyle = 'rgba(236, 253, 245, 0.65)';
+      ctx.font = '600 26px Tajawal, sans-serif';
+      ctx.fillText('تقبّل الله طاعاتكم وبلّغكم ليلة القدر', W / 2, 955);
+    }
+    function openShareCardModal() {
+      document.querySelectorAll('#share-card-type-bar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.type === activeShareCardType));
+      renderShareCanvas();
+      document.getElementById('share-card-modal')?.classList.add('open');
+    }
+    function closeShareCardModal() {
+      document.getElementById('share-card-modal')?.classList.remove('open');
+    }
+
+    // 3. Blind Fullscreen Tasbih Sync
+    function syncBlindTasbihUI() {
+      const active = (state.tasbihList || DEFAULT_TASBIH).find(t => t.id === state.tasbihActiveId) || DEFAULT_TASBIH[0];
+      const cnt = (state.tasbihCounts && state.tasbihCounts[active.id]) || 0;
+      const nEl = document.getElementById('blind-tasbih-name');
+      const cEl = document.getElementById('blind-tasbih-count');
+      const tEl = document.getElementById('blind-tasbih-target');
+      if (nEl) nEl.textContent = active.name;
+      if (cEl) cEl.textContent = String(cnt);
+      if (tEl) tEl.textContent = `الهدف: ${active.target}`;
+    }
+
+    // 4. Zakat al-Fitr Calculator
+    function renderZakatFitrUI() {
+      if (!state.zakatMembers) state.zakatMembers = 1;
+      if (!state.zakatPerPerson) state.zakatPerPerson = 35;
+      const cur = CITIES[state.city]?.currency || state.currency || 'جنيه';
+      const memEl = document.getElementById('zakat-members-val');
+      const perEl = document.getElementById('zakat-per-person');
+      const totEl = document.getElementById('zakat-total-badge');
+      if (memEl) memEl.textContent = String(state.zakatMembers);
+      if (perEl && document.activeElement !== perEl) perEl.value = String(state.zakatPerPerson);
+      const total = Math.max(0, (state.zakatMembers || 1) * (state.zakatPerPerson || 0));
+      if (totEl) totEl.textContent = `الإجمالي: ${total} ${cur}`;
+    }
+
+    // 5. Touch Swipe-Down to Close Bottom Sheets
+    (function initBottomSheetSwipe() {
+      document.querySelectorAll('.modal-sheet').forEach(sheet => {
+        let startY = 0;
+        let pulling = false;
+        sheet.addEventListener('touchstart', (e) => {
+          if (sheet.scrollTop <= 0 && e.touches && e.touches[0]) {
+            startY = e.touches[0].clientY;
+            pulling = true;
+          }
+        }, { passive: true });
+        sheet.addEventListener('touchend', (e) => {
+          if (!pulling || !e.changedTouches || !e.changedTouches[0]) return;
+          const dy = e.changedTouches[0].clientY - startY;
+          pulling = false;
+          if (dy > 85) {
+            const backdrop = sheet.closest('.modal-backdrop');
+            if (backdrop && backdrop.id !== 'onboarding-modal') {
+              backdrop.classList.remove('open');
+            }
+          }
+        }, { passive: true });
+      });
+    })();
+
     function openSettings() {
       renderSettingsUI();
       document.getElementById('settings-modal').classList.add('open');
@@ -4390,6 +5321,8 @@ body.night-mode .install-banner {
           if (target.id === 'settings-modal') closeSettings();
           if (target.id === 'duas-modal') closeDuasModal();
           if (target.id === 'city-modal') closeCityModal();
+          if (target.id === 'qibla-modal') closeQiblaModal();
+          if (target.id === 'share-card-modal') closeShareCardModal();
           break;
         case 'open-city-modal':
           closeSettings();
@@ -4398,6 +5331,114 @@ body.night-mode .install-banner {
         case 'close-city-modal':
           closeCityModal();
           break;
+        case 'open-qibla-modal':
+          openQiblaModal();
+          break;
+        case 'close-qibla-modal':
+          closeQiblaModal();
+          break;
+        case 'enable-compass-sensor':
+          enableCompassSensor();
+          break;
+        case 'open-share-card':
+          openShareCardModal();
+          break;
+        case 'close-share-card':
+          closeShareCardModal();
+          break;
+        case 'set-share-type':
+          activeShareCardType = target.dataset.type || 'summary';
+          document.querySelectorAll('#share-card-type-bar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.type === activeShareCardType));
+          renderShareCanvas();
+          break;
+        case 'download-share-card': {
+          const canvas = document.getElementById('share-canvas');
+          if (!canvas) return;
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = `ramadan-card-${activeShareCardType}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('تم تحميل بطاقة الإنجاز ✓', 'success');
+          break;
+        }
+        case 'native-share-card': {
+          const canvas = document.getElementById('share-canvas');
+          if (!canvas) return;
+          canvas.toBlob(async (blob) => {
+            if (!blob) return;
+            const file = new File([blob], 'ramadan-card.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              try { await navigator.share({ files: [file], title: 'مخطط رمضان الذكي', text: 'إنجازي اليوم في مخطط رمضان الذكي' }); } catch (e) {}
+            } else {
+              handleAction('download-share-card', target);
+            }
+          }, 'image/png');
+          break;
+        }
+        case 'toggle-last10-task': {
+          const id = target.dataset.id;
+          const d = getDay();
+          if (!d.last10Tasks) d.last10Tasks = {};
+          d.last10Tasks[id] = !d.last10Tasks[id];
+          feedbackTap(d.last10Tasks[id] ? 680 : 420, 15);
+          saveState();
+          renderTodayTab();
+          break;
+        }
+        case 'open-blind-tasbih':
+          syncBlindTasbihUI();
+          document.getElementById('blind-tasbih-overlay')?.classList.add('open');
+          syncWakeLock();
+          break;
+        case 'close-blind-tasbih':
+          document.getElementById('blind-tasbih-overlay')?.classList.remove('open');
+          renderTasbihSub();
+          break;
+        case 'tap-blind-tasbih': {
+          handleAction('tap-tasbih', target);
+          syncBlindTasbihUI();
+          const active = (state.tasbihList || DEFAULT_TASBIH).find(t => t.id === state.tasbihActiveId) || DEFAULT_TASBIH[0];
+          const cnt = (state.tasbihCounts && state.tasbihCounts[active.id]) || 0;
+          if (cnt > 0 && cnt % 33 === 0 && navigator.vibrate) {
+            navigator.vibrate([40, 40, 60]);
+          }
+          break;
+        }
+        case 'add-custom-dhikr': {
+          const name = (document.getElementById('custom-dhikr-name')?.value || '').trim();
+          const tgt = parseInt(document.getElementById('custom-dhikr-target')?.value, 10) || 33;
+          if (!name) { showToast('اكتب الذكر المخصص أولاً.', 'warn'); return; }
+          if (!Array.isArray(state.tasbihList)) state.tasbihList = DEFAULT_TASBIH.map(t => ({ ...t }));
+          const newId = 'custom_' + Date.now();
+          state.tasbihList.push({ id: newId, name, target: Math.max(1, tgt) });
+          state.tasbihActiveId = newId;
+          saveState();
+          document.getElementById('custom-dhikr-name').value = '';
+          renderTasbihSub();
+          showToast(`تمت إضافة «${name}» للسبحة ✓`, 'success');
+          break;
+        }
+        case 'zakat-step-members': {
+          const delta = parseInt(target.dataset.delta, 10) || 0;
+          state.zakatMembers = Math.max(1, (state.zakatMembers || 1) + delta);
+          saveState();
+          renderZakatFitrUI();
+          break;
+        }
+        case 'add-zakat-to-jar': {
+          const total = Math.max(0, (state.zakatMembers || 1) * (state.zakatPerPerson || 0));
+          if (total <= 0) return;
+          const d = getDay();
+          d.sadaqah = (d.sadaqah || 0) + total;
+          saveState();
+          triggerCoinDropFX();
+          feedbackTap(720, 18);
+          renderSadaqahTab();
+          showToast('تمت إضافة زكاة الفطر إلى حصالة الصدقة ✓', 'success');
+          break;
+        }
         case 'pick-city': {
           const cKey = target.dataset.city;
           if (cKey && CITIES[cKey]) {
@@ -5050,6 +6091,7 @@ body.night-mode .install-banner {
     // Single Delegated Click Listener for Instant 0ms Interaction
     document.getElementById('app-root').addEventListener('click', (e) => {
       const target = e.target.closest('[data-action]');
+      if (target && target.dataset.action === 'close-blind-tasbih') e.stopPropagation();
       if (!target) return;
       handleAction(target.dataset.action, target);
     });
@@ -5131,6 +6173,7 @@ body.night-mode .install-banner {
     })();
 
     // V7 Input Listeners (City Search, Dua Search, Onboarding City, Escape Key)
+    document.getElementById('zakat-per-person')?.addEventListener('input', (e) => { state.zakatPerPerson = Math.max(0, parseInt(e.target.value, 10) || 0); saveState(); renderZakatFitrUI(); });
     document.getElementById('city-search-input')?.addEventListener('input', (e) => {
       renderCityPickerGrid(e.target.value);
     });
@@ -5152,6 +6195,9 @@ body.night-mode .install-banner {
         closeSettings();
         closeDuasModal();
         closeCityModal();
+        closeQiblaModal();
+        closeShareCardModal();
+        document.getElementById('blind-tasbih-overlay')?.classList.remove('open');
       }
     });
 
