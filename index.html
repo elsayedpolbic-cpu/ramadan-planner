@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" id="meta-theme-color" content="#064E3B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مخطط رمضان" />
-  <meta name="description" content="مخطط رمضان الذكي — تطبيق ويب تقدمي (PWA) بهوية إسلامية زمردية وذهبية: مواقيت الصلاة أوفلاين، القفل الزمني، وضع شعبان، المصحف التفاعلي، الأذكار والسبحة، وحصالة الصدقة." />
+  <meta name="description" content="مخطط رمضان الذكي (v7) — تطبيق ويب تقدمي بهوية أندلسية زمردية: تحديد المدينة وGPS، قوس النهار، بطاقة التركيز الآن، وضع العذر وقضاء الصيام، أدعية حسب الشعور، المصحف التفاعلي، والسبحة." />
   <title>مخطط رمضان الذكي</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ============== ANDALUSIAN EMERALD & AGED GOLD THEME (AUTO DAY / NIGHT) ============== */
     :root {
@@ -1631,6 +1631,479 @@
       opacity: 0.78;
     }
 
+  
+/* ============== V7: NATIVE PWA POLISH, SIMPLIFIED UI & NEW FEATURES ============== */
+html, body {
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
+.num, .hero-clock-v5 {
+  font-variant-numeric: tabular-nums;
+}
+.dhikr-text, .dua-item p, .mood-dua-text {
+  font-family: 'Amiri', 'Tajawal', Georgia, serif;
+  font-size: 18px;
+  line-height: 2.05;
+}
+.top-header {
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+}
+.bottom-nav {
+  padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+}
+.tab-panel.active {
+  animation: v7TabFade 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes v7TabFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Header Mode Pill (replaces bulky top mode bar) */
+.mode-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  background: rgba(251, 191, 36, 0.14);
+  color: #FEF3C7;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.mode-pill-btn:active { transform: scale(0.96); }
+.mode-pill-btn.is-ramadan {
+  border-color: rgba(167, 243, 208, 0.35);
+  background: rgba(16, 185, 129, 0.22);
+  color: #ECFDF5;
+}
+
+/* Daylight Arc inside Hero */
+.hero-arc-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 280px;
+  margin: 8px auto 2px;
+}
+.hero-arc-svg {
+  width: 100%;
+  height: 44px;
+  display: block;
+  overflow: visible;
+}
+.hero-arc-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(236, 253, 245, 0.8);
+  margin-top: -4px;
+  padding: 0 6px;
+}
+
+/* Smart Focus Contextual Card */
+.focus-now-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.07), rgba(217, 119, 6, 0.09));
+}
+body.night-mode .focus-now-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.12));
+  border-color: rgba(245, 158, 11, 0.32);
+}
+.focus-now-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.focus-now-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold-dark, #B45309);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+body.night-mode .focus-now-eyebrow { color: #FBBF24; }
+.focus-now-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+.focus-now-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.focus-now-cta {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary, #064E3B);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+body.night-mode .focus-now-cta {
+  background: #D97706;
+  color: #071A17;
+}
+.focus-now-cta:active { transform: scale(0.96); }
+
+/* Excuse / Pause Mode */
+.day-toolbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.day-toolbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.excuse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.excuse-btn.active {
+  background: rgba(217, 119, 6, 0.16);
+  border-color: #D97706;
+  color: #B45309;
+}
+body.night-mode .excuse-btn.active {
+  color: #FDE68A;
+  background: rgba(245, 158, 11, 0.22);
+}
+.excuse-banner {
+  padding: 11px 14px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  background: rgba(217, 119, 6, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.arch-prayers-grid.is-excused,
+.night-prayers-row.is-excused {
+  opacity: 0.48;
+  filter: grayscale(0.3);
+}
+
+/* Collapsible Sunnah Accordion */
+.accordion-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  text-align: right;
+}
+.accordion-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.accordion-chevron {
+  transition: transform 0.2s ease;
+  color: var(--text-muted);
+}
+.card.accordion-open .accordion-chevron {
+  transform: rotate(180deg);
+}
+.accordion-body {
+  display: none;
+  margin-top: 12px;
+}
+.card.accordion-open .accordion-body {
+  display: block;
+  animation: v7TabFade 150ms ease;
+}
+
+/* Native Bottom Sheets */
+.modal-backdrop {
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+.modal-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 24px 24px 0 0 !important;
+  padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+  transform: translateY(28px);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-backdrop.open .modal-sheet {
+  transform: translateY(0);
+}
+.sheet-handle {
+  width: 42px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  margin: 2px auto 12px;
+  opacity: 0.75;
+}
+
+/* City Picker Bottom Sheet */
+.city-search-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 10px;
+}
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 245px;
+  overflow-y: auto;
+  padding-bottom: 4px;
+}
+.city-item-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: right;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.city-item-btn.active {
+  border-color: var(--primary, #064E3B);
+  background: rgba(6, 78, 59, 0.08);
+}
+body.night-mode .city-item-btn.active {
+  border-color: #F59E0B;
+  background: rgba(245, 158, 11, 0.14);
+}
+.city-item-name { font-size: 13.5px; font-weight: 800; }
+.city-item-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.custom-city-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Mood-Based Duas & Favorites */
+.mood-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scrollbar-width: none;
+}
+.mood-scroll::-webkit-scrollbar { display: none; }
+.mood-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mood-chip.active {
+  background: var(--primary, #064E3B);
+  border-color: var(--primary, #064E3B);
+  color: #fff;
+}
+body.night-mode .mood-chip.active {
+  background: #D97706;
+  border-color: #D97706;
+  color: #071A17;
+}
+.dua-search-input {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  font-family: inherit;
+  margin-bottom: 10px;
+}
+.dua-actions-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dua-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+}
+.dua-fav-btn.active {
+  color: #DC2626;
+  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+}
+
+/* Qada Fasting Tracker & Odd Nights */
+.month-cell.odd-night {
+  box-shadow: inset 0 0 0 1.5px rgba(245, 158, 11, 0.65);
+}
+.month-cell.excused-day {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(217, 119, 6, 0.45);
+}
+.month-odd-tag {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #D97706;
+}
+.qada-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.qada-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.qada-row.done {
+  opacity: 0.72;
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.qada-info { display: flex; flex-direction: column; gap: 2px; }
+.qada-title { font-size: 13px; font-weight: 800; color: var(--text); }
+.qada-reason { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+
+/* Smart Install Banner & Update Toast */
+.install-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(6, 78, 59, 0.08);
+}
+body.night-mode .install-banner {
+  background: rgba(16, 185, 129, 0.14);
+}
+.install-banner.show { display: flex; }
+.update-banner {
+  position: fixed;
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #064E3B;
+  color: #FEF3C7;
+  border: 1px solid #F59E0B;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.update-banner.show { display: flex; }
+
+/* Onboarding Sheet */
+.onboard-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.onboard-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.onboard-dot.active {
+  width: 24px;
+  background: #D97706;
+}
+.onboard-step { display: none; }
+.onboard-step.active { display: block; animation: v7TabFade 180ms ease; }
+.onboard-title { font-size: 17px; font-weight: 800; color: var(--text); margin: 0 0 6px; }
+.onboard-desc { font-size: 13px; color: var(--text-muted); margin: 0 0 14px; line-height: 1.6; }
+
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQCHS8T7W0"></script>
   <script>
@@ -1661,7 +2134,10 @@
         <span id="header-hijri-text">التاريخ الهجري</span>
       </div>
       <div class="header-actions">
-        <button type="button" class="city-pill" data-action="open-settings" title="تغيير المدينة">
+        <button type="button" id="header-mode-pill" class="mode-pill-btn" data-action="toggle-planner-mode" title="تبديل بين وضع شعبان وشهر رمضان">
+          <span id="header-mode-label">شعبان</span>
+        </button>
+        <button type="button" class="city-pill" data-action="open-city-modal" title="تحديد المدينة ومواقيت الصلاة">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           <span id="header-city-name">القاهرة</span>
         </button>
@@ -1722,6 +2198,19 @@
               <span class="hero-pill-item">الإمساك: <strong id="hero-fajr-time" class="num">--:--</strong></span>
               <span class="hero-pill-item iftar">الإفطار: <strong id="hero-maghrib-time" class="num">--:--</strong></span>
             </div>
+            <div class="hero-arc-wrap" aria-hidden="true">
+              <svg class="hero-arc-svg" viewBox="0 0 260 46">
+                <path d="M 14 40 Q 130 -6 246 40" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round" />
+                <path id="daylight-arc-progress" d="M 14 40 Q 130 -6 246 40" fill="none" stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="252" stroke-dashoffset="252" />
+                <circle id="daylight-arc-glow" cx="14" cy="40" r="8" fill="#FBBF24" opacity="0.28" />
+                <circle id="daylight-arc-dot" cx="14" cy="40" r="4.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+              </svg>
+              <div class="hero-arc-meta">
+                <span>الفجر</span>
+                <span id="daylight-arc-label">مسار اليوم</span>
+                <span>العشاء</span>
+              </div>
+            </div>
           </div>
 
           <!-- Static lightweight Mosque Silhouette blending into page background -->
@@ -1730,13 +2219,19 @@
           </svg>
         </div>
 
-        <!-- Mode Switcher: Shaban Prep vs Ramadan -->
-        <div class="mode-switch-bar" id="planner-mode-bar">
-          <button type="button" class="mode-switch-btn" data-action="set-planner-mode" data-mode="shaban">وضع شعبان (التدريب)</button>
-          <button type="button" class="mode-switch-btn" data-action="set-planner-mode" data-mode="ramadan">شهر رمضان</button>
+        <!-- Smart Install Banner (Android / iOS) -->
+        <div id="install-banner" class="install-banner">
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <strong style="font-size:12.5px;color:var(--text);">ثبّت مخطط رمضان كتطبيق على هاتفك</strong>
+            <span id="install-banner-sub" style="font-size:11.5px;color:var(--text-muted);">يعمل أوفلاين بالكامل وبسرعة التطبيقات الأصلية</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button type="button" id="btn-install-pwa" class="btn btn-sm btn-primary" data-action="trigger-install">تثبيت</button>
+            <button type="button" class="btn btn-sm" data-action="dismiss-install" aria-label="إغلاق">×</button>
+          </div>
         </div>
 
-        <!-- Single Day Switcher & Smart Progress -->
+        <!-- Single Day Switcher, Excuse Pause & Smart Progress -->
         <div class="day-toolbar">
           <div class="day-nav-group">
             <button type="button" id="btn-prev-day" class="day-arrow" data-action="prev-day" aria-label="اليوم السابق">
@@ -1750,12 +2245,21 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
             </button>
           </div>
-          <div id="smart-progress-pill" class="smart-progress-pill" title="نسبة الإنجاز من الصلوات التي دخل وقتها فعلياً">
-            <span id="smart-progress-text">الإنجاز: 0%</span>
+          <div class="day-toolbar-right">
+            <button type="button" id="btn-toggle-excuse" class="excuse-btn" data-action="toggle-excuse-day" title="تفعيل وضع العذر الشرعي لحفظ سلسلتك وتسجيل القضاء">
+              <span>وضع العذر</span>
+            </button>
+            <div id="smart-progress-pill" class="smart-progress-pill" title="نسبة الإنجاز من الصلوات التي دخل وقتها فعلياً">
+              <span id="smart-progress-text">الإنجاز: 0%</span>
+            </div>
           </div>
         </div>
 
         <div id="day-relation-notice"></div>
+        <div id="excuse-day-banner"></div>
+
+        <!-- Contextual Smart Focus Card ("ماذا أفعل الآن؟") -->
+        <div id="smart-focus-card" class="focus-now-card"></div>
 
         <!-- Horizontal 6-Arch Prayers + Night Row -->
         <div class="card card-tight">
@@ -1770,16 +2274,21 @@
           <div id="night-prayers-list" class="night-prayers-row"></div>
         </div>
 
-        <!-- Horizontal 6-Mini-Arch Sunnah Prayers -->
-        <div class="card card-tight">
-          <div class="section-head">
-            <h2 class="section-title">
+        <!-- Collapsible Horizontal 6-Mini-Arch Sunnah Prayers -->
+        <div id="sunnah-accordion-card" class="card card-tight">
+          <button type="button" class="accordion-head" data-action="toggle-sunnah-accordion" aria-expanded="false">
+            <h2 class="section-title" style="margin:0;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m19.07 4.93-2.83 2.83"/><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/></svg>
               السنن الرواتب والضحى
             </h2>
-            <span id="sunnah-counter-badge" class="badge badge-gold">0 من 12 ركعة</span>
+            <span class="accordion-right">
+              <span id="sunnah-counter-badge" class="badge badge-gold">0 من 12 ركعة</span>
+              <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div id="sunnah-grid" class="sunnah-arch-grid"></div>
           </div>
-          <div id="sunnah-grid" class="sunnah-arch-grid"></div>
         </div>
 
         <!-- Shaban Training Card (Visible only in Shaban Mode) -->
@@ -1792,18 +2301,6 @@
             <span id="shaban-tasks-badge" class="badge badge-gold num">0 / 5</span>
           </div>
           <div id="shaban-tasks-list" class="shaban-task-list"></div>
-        </div>
-
-        <!-- Daily Good Deed -->
-        <div class="card card-tight">
-          <div class="section-head">
-            <h2 class="section-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-              عمل الخير اليومي
-            </h2>
-            <span id="challenge-status-badge" class="badge">قيد التنفيذ</span>
-          </div>
-          <div id="challenge-body"></div>
         </div>
       </section>
 
@@ -1936,6 +2433,15 @@
             </div>
           </div>
 
+          <!-- Mood-Based Duas Quick Strip -->
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title">بماذا تشعر الآن؟ (أدعية حسب الشعور)</h2>
+              <span class="badge badge-gold">اضغط للدعاء</span>
+            </div>
+            <div id="mood-quick-strip" class="mood-scroll"></div>
+          </div>
+
           <!-- Ad'iyah Category Cards directly below Tasbih (Open in Modal Sheet) -->
           <div class="card">
             <div class="section-head">
@@ -1949,8 +2455,16 @@
           </div>
         </div>
 
-        <!-- Duas Subview -->
+        <!-- Duas Subview (Mood-Based + Categories + Favorites + Search) -->
         <div id="dhikr-view-duas" style="display:none;">
+          <div class="card card-tight" style="margin-bottom:12px;">
+            <div class="section-head" style="margin-bottom:8px;">
+              <h2 class="section-title">بماذا تشعر الآن؟</h2>
+              <span class="badge badge-gold">مختصر النصيحة</span>
+            </div>
+            <div id="mood-chips-bar" class="mood-scroll"></div>
+          </div>
+          <input type="search" id="dua-search-input" class="dua-search-input" placeholder="ابحث في الأدعية المأثورة..." aria-label="بحث في الأدعية" />
           <div class="chip-wrap" id="duas-cat-chips"></div>
           <div id="duas-list-box"></div>
         </div>
@@ -2031,7 +2545,7 @@
         </div>
       </section>
 
-      <!-- TAB 5: MONTH MAP -->
+      <!-- TAB 5: MONTH MAP + QADA FASTING TRACKER -->
       <section id="tab-month" class="tab-panel">
         <div class="card">
           <div class="section-head">
@@ -2042,6 +2556,32 @@
             <span id="month-avg-badge" class="badge badge-primary">المتوسط: 0%</span>
           </div>
           <div id="month-grid" class="month-grid"></div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:11px;color:var(--text-muted);font-weight:700;">
+            <span>★ الليالي الوترية (21–29) مميزة بإطار ذهبي</span>
+            <span>وضع العذر يحفظ سلسلتك ويُسجّل القضاء</span>
+          </div>
+        </div>
+
+        <!-- Qada Fasting Tracker -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              متتبع قضاء الصيام
+            </h2>
+            <span id="qada-counter-badge" class="badge badge-gold num">0 متبقي</span>
+          </div>
+          <div class="prog-bar" style="margin-bottom:10px;"><div id="qada-prog-fill" class="prog-fill" style="width:0%"></div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="qada-reason-select" class="select-field" style="flex:1;min-width:140px;">
+              <option value="عذر شرعي">عذر شرعي</option>
+              <option value="سفر">سفر</option>
+              <option value="مرض">مرض</option>
+              <option value="سبب آخر">سبب آخر</option>
+            </select>
+            <button type="button" class="btn btn-primary" data-action="add-qada-manual">+ إضافة يوم قضاء</button>
+          </div>
+          <div id="qada-list-box" class="qada-list"></div>
         </div>
       </section>
     </main>
@@ -2072,14 +2612,24 @@
       </div>
     </nav>
 
-    <!-- Settings Modal -->
+    <!-- Settings Bottom Sheet -->
     <div id="settings-modal" class="modal-backdrop" data-action="close-modal-backdrop">
       <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
         <div class="section-head" style="margin-bottom:14px;">
           <h2 class="section-title">الإعدادات والنسخ الاحتياطي</h2>
           <button type="button" class="icon-btn" data-action="close-settings" aria-label="إغلاق">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
+        </div>
+
+        <!-- Mode Switcher (Shaban / Ramadan) -->
+        <div class="setting-group">
+          <span class="setting-label">وضع المخطط</span>
+          <div class="seg-bar" id="settings-mode-bar" style="margin-bottom:0;">
+            <button type="button" class="seg-btn" data-action="set-planner-mode" data-mode="shaban">وضع شعبان (التدريب)</button>
+            <button type="button" class="seg-btn" data-action="set-planner-mode" data-mode="ramadan">شهر رمضان</button>
+          </div>
         </div>
 
         <!-- Theme Selector -->
@@ -2094,10 +2644,11 @@
 
         <!-- City & GPS -->
         <div class="setting-group">
-          <label class="setting-label" for="city-select">المدينة ومواقيت الصلاة (Aladhan API أوفلاين)</label>
+          <label class="setting-label" for="city-select">المدينة ومواقيت الصلاة (36+ مدينة + أي مدينة عالمية + GPS)</label>
           <div style="display:flex;gap:8px;margin-bottom:6px;">
             <select id="city-select" class="select-field"></select>
-            <button type="button" class="btn btn-primary" data-action="detect-gps" style="flex-shrink:0;">GPS</button>
+            <button type="button" class="btn btn-primary" data-action="open-city-modal" style="flex-shrink:0;">بحث مدينة</button>
+            <button type="button" class="btn" data-action="detect-gps" style="flex-shrink:0;">GPS</button>
           </div>
           <div id="api-status-label" style="font-size:11.5px;color:var(--text-muted);font-weight:600;">جاري التحقق من المواقيت...</div>
         </div>
@@ -2114,9 +2665,13 @@
 
         <!-- Haptic & Sound -->
         <div class="setting-group">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
             <span class="setting-label" style="margin:0;">الاهتزاز الخفيف والصوت عند الإتمام</span>
             <button type="button" id="toggle-sound-btn" class="btn btn-sm" data-action="toggle-sound">مفعّل</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="setting-label" style="margin:0;">إبقاء الشاشة مضيئة أثناء الذكر والختمة</span>
+            <button type="button" id="toggle-wakelock-btn" class="btn btn-sm" data-action="toggle-wakelock">مفعّل</button>
           </div>
         </div>
 
@@ -2143,9 +2698,10 @@
       </div>
     </div>
 
-    <!-- Duas Modal Sheet -->
+    <!-- Duas Bottom Sheet -->
     <div id="duas-modal" class="modal-backdrop" data-action="close-modal-backdrop">
       <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
         <div class="section-head" style="margin-bottom:12px;">
           <h2 class="section-title" id="duas-modal-title">الأدعية المأثورة</h2>
           <button type="button" class="icon-btn" data-action="close-duas-modal" aria-label="إغلاق">
@@ -2156,6 +2712,85 @@
       </div>
     </div>
 
+    <!-- Dedicated City Picker Bottom Sheet -->
+    <div id="city-modal" class="modal-backdrop" data-action="close-modal-backdrop">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 class="section-title">تحديد المدينة ومواقيت الصلاة</h2>
+          <button type="button" class="icon-btn" data-action="close-city-modal" aria-label="إغلاق">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" data-action="detect-gps" style="margin-bottom:10px;">تحديد موقعي تلقائياً عبر GPS</button>
+        <input type="search" id="city-search-input" class="city-search-input" placeholder="ابحث عن مدينتك (مثلاً: القاهرة، المنصورة، جدة، لندن)..." aria-label="بحث عن مدينة" />
+        <div id="city-picker-grid" class="city-grid"></div>
+        <div class="custom-city-box">
+          <span class="setting-label" style="display:block;margin-bottom:6px;">مدينتك غير موجودة؟ أدخلها يدوياً (Aladhan API):</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="text" id="custom-city-name" class="input-field" style="flex:1;min-width:120px;" placeholder="المدينة بالإنجليزية (مثلاً: Tanta)" />
+            <input type="text" id="custom-country-name" class="input-field" style="flex:1;min-width:110px;" placeholder="الدولة (مثلاً: Egypt)" />
+            <button type="button" class="btn btn-gold" data-action="save-custom-city">تطبيق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- First-Time Onboarding Bottom Sheet -->
+    <div id="onboarding-modal" class="modal-backdrop">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="onboard-dots">
+          <span class="onboard-dot active" data-ob-dot="1"></span>
+          <span class="onboard-dot" data-ob-dot="2"></span>
+          <span class="onboard-dot" data-ob-dot="3"></span>
+        </div>
+        <div class="onboard-step active" data-ob-step="1">
+          <h2 class="onboard-title">أهلاً بك في مخطط رمضان الذكي</h2>
+          <p class="onboard-desc">حدّد مدينتك أولاً لضبط مواقيت الصلاة والإمساك والإفطار بدقة (تعمل أوفلاين بالكامل).</p>
+          <button type="button" class="btn btn-primary btn-full" data-action="detect-gps" style="margin-bottom:8px;">تحديد موقعي تلقائياً (GPS)</button>
+          <select id="ob-city-select" class="select-field" style="width:100%;margin-bottom:12px;"></select>
+          <div class="row-2">
+            <button type="button" class="btn" data-action="ob-finish">تخطي</button>
+            <button type="button" class="btn btn-gold" data-action="ob-next" data-step="2">التالي</button>
+          </div>
+        </div>
+        <div class="onboard-step" data-ob-step="2">
+          <h2 class="onboard-title">كم ختمة تنوي بإذن الله؟</h2>
+          <p class="onboard-desc">سنقسم لك الورد اليومي تلقائياً على الصلوات الخمس ليكون سهلاً ومستداماً.</p>
+          <div class="khatma-plan-bar" id="ob-khatma-bar" style="margin-bottom:14px;">
+            <button type="button" class="khatma-plan-btn active" data-action="ob-set-khatma" data-val="1">ختمة</button>
+            <button type="button" class="khatma-plan-btn" data-action="ob-set-khatma" data-val="2">ختمتان</button>
+            <button type="button" class="khatma-plan-btn" data-action="ob-set-khatma" data-val="3">3 ختمات</button>
+            <button type="button" class="khatma-plan-btn" data-action="ob-set-khatma" data-val="4">4</button>
+            <button type="button" class="khatma-plan-btn" data-action="ob-set-khatma" data-val="5">5</button>
+          </div>
+          <div class="row-2">
+            <button type="button" class="btn" data-action="ob-next" data-step="1">السابق</button>
+            <button type="button" class="btn btn-gold" data-action="ob-next" data-step="3">التالي</button>
+          </div>
+        </div>
+        <div class="onboard-step" data-ob-step="3">
+          <h2 class="onboard-title">اختر وضع البدء المناسب لك</h2>
+          <p class="onboard-desc">يمكنك البدء بوضع التدريب في شعبان أو الدخول مباشرة في خطة شهر رمضان (ويمكنك التبديل في أي وقت من الشريط العلوي).</p>
+          <div class="seg-bar" id="ob-mode-bar" style="margin-bottom:14px;">
+            <button type="button" class="seg-btn" data-action="ob-set-mode" data-mode="shaban">وضع شعبان (تدريب)</button>
+            <button type="button" class="seg-btn active" data-action="ob-set-mode" data-mode="ramadan">شهر رمضان</button>
+          </div>
+          <div class="row-2">
+            <button type="button" class="btn" data-action="ob-next" data-step="2">السابق</button>
+            <button type="button" class="btn btn-primary" data-action="ob-finish">ابدأ الآن ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-App Service Worker Update Banner -->
+    <div id="update-banner" class="update-banner" role="status">
+      <span>يتوفر تحديث جديد للتطبيق</span>
+      <button type="button" class="btn btn-sm btn-gold" data-action="apply-sw-update">تحديث الآن</button>
+    </div>
+
     <!-- Toast Container -->
     <div id="toast-host" class="toast-host" aria-live="polite"></div>
   </div>
@@ -2163,16 +2798,44 @@
   <script>
     // ===================== CITIES & CORE CONSTANTS =====================
     const CITIES = {
-      cairo:      { name: 'القاهرة',         en: 'Cairo',      country: 'Egypt',        method: 5,  currency: 'جنيه', fallback: { Fajr: '05:05', Sunrise: '06:35', Dhuhr: '12:09', Asr: '15:21', Maghrib: '17:46', Isha: '19:04' } },
-      alexandria: { name: 'الإسكندرية',      en: 'Alexandria', country: 'Egypt',        method: 5,  currency: 'جنيه', fallback: { Fajr: '05:10', Sunrise: '06:40', Dhuhr: '12:14', Asr: '15:25', Maghrib: '17:50', Isha: '19:09' } },
-      riyadh:     { name: 'الرياض',          en: 'Riyadh',     country: 'Saudi Arabia', method: 4,  currency: 'ريال', fallback: { Fajr: '04:58', Sunrise: '06:22', Dhuhr: '12:06', Asr: '15:24', Maghrib: '17:53', Isha: '19:23' } },
-      makkah:     { name: 'مكة المكرمة',     en: 'Makkah',     country: 'Saudi Arabia', method: 4,  currency: 'ريال', fallback: { Fajr: '05:26', Sunrise: '06:48', Dhuhr: '12:34', Asr: '15:54', Maghrib: '18:24', Isha: '19:54' } },
-      madinah:    { name: 'المدينة المنورة', en: 'Madinah',    country: 'Saudi Arabia', method: 4,  currency: 'ريال', fallback: { Fajr: '05:24', Sunrise: '06:47', Dhuhr: '12:33', Asr: '15:50', Maghrib: '18:20', Isha: '19:50' } },
-      dubai:      { name: 'دبي',             en: 'Dubai',      country: 'UAE',          method: 16, currency: 'درهم', fallback: { Fajr: '05:21', Sunrise: '06:44', Dhuhr: '12:31', Asr: '15:48', Maghrib: '18:19', Isha: '19:49' } },
-      amman:      { name: 'عمّان',           en: 'Amman',      country: 'Jordan',       method: 3,  currency: 'دينار', fallback: { Fajr: '05:35', Sunrise: '07:02', Dhuhr: '12:45', Asr: '15:59', Maghrib: '18:26', Isha: '19:45' } },
-      doha:       { name: 'الدوحة',          en: 'Doha',       country: 'Qatar',        method: 10, currency: 'ريال', fallback: { Fajr: '04:42', Sunrise: '06:06', Dhuhr: '11:51', Asr: '15:09', Maghrib: '17:38', Isha: '19:08' } },
-      kuwait:     { name: 'الكويت',          en: 'Kuwait City',country: 'Kuwait',       method: 9,  currency: 'دينار', fallback: { Fajr: '04:52', Sunrise: '06:18', Dhuhr: '12:01', Asr: '15:17', Maghrib: '17:45', Isha: '19:15' } },
-      casablanca: { name: 'الدار البيضاء',   en: 'Casablanca', country: 'Morocco',      method: 21, currency: 'درهم', fallback: { Fajr: '05:32', Sunrise: '07:00', Dhuhr: '12:43', Asr: '15:56', Maghrib: '18:22', Isha: '19:42' } }
+      cairo:       { name: 'القاهرة',         arCountry: 'مصر',        en: 'Cairo',        country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:05', Sunrise: '06:35', Dhuhr: '12:09', Asr: '15:21', Maghrib: '17:46', Isha: '19:04' } },
+      alexandria:  { name: 'الإسكندرية',      arCountry: 'مصر',        en: 'Alexandria',   country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:10', Sunrise: '06:40', Dhuhr: '12:14', Asr: '15:25', Maghrib: '17:50', Isha: '19:09' } },
+      giza:        { name: 'الجيزة',          arCountry: 'مصر',        en: 'Giza',         country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:06', Sunrise: '06:36', Dhuhr: '12:10', Asr: '15:22', Maghrib: '17:47', Isha: '19:05' } },
+      mansoura:    { name: 'المنصورة',        arCountry: 'مصر',        en: 'Mansoura',     country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:04', Sunrise: '06:34', Dhuhr: '12:08', Asr: '15:20', Maghrib: '17:45', Isha: '19:03' } },
+      tanta:       { name: 'طنطا',            arCountry: 'مصر',        en: 'Tanta',        country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:06', Sunrise: '06:36', Dhuhr: '12:10', Asr: '15:22', Maghrib: '17:47', Isha: '19:05' } },
+      zagazig:     { name: 'الزقازيق',        arCountry: 'مصر',        en: 'Zagazig',      country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:04', Sunrise: '06:34', Dhuhr: '12:08', Asr: '15:20', Maghrib: '17:45', Isha: '19:03' } },
+      portsaid:    { name: 'بورسعيد',         arCountry: 'مصر',        en: 'Port Said',    country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:00', Sunrise: '06:30', Dhuhr: '12:04', Asr: '15:16', Maghrib: '17:41', Isha: '18:59' } },
+      ismailia:    { name: 'الإسماعيلية',     arCountry: 'مصر',        en: 'Ismailia',     country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:01', Sunrise: '06:31', Dhuhr: '12:05', Asr: '15:17', Maghrib: '17:42', Isha: '19:00' } },
+      asyut:       { name: 'أسيوط',           arCountry: 'مصر',        en: 'Asyut',        country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:06', Sunrise: '06:34', Dhuhr: '12:10', Asr: '15:24', Maghrib: '17:50', Isha: '19:07' } },
+      aswan:       { name: 'أسوان',           arCountry: 'مصر',        en: 'Aswan',        country: 'Egypt',          method: 5,  currency: 'جنيه', fallback: { Fajr: '05:01', Sunrise: '06:27', Dhuhr: '12:04', Asr: '15:20', Maghrib: '17:47', Isha: '19:02' } },
+      sharm:       { name: 'شرم الشيخ',       arCountry: 'مصر',        en: 'Sharm El Sheikh', country: 'Egypt',       method: 5,  currency: 'جنيه', fallback: { Fajr: '04:53', Sunrise: '06:21', Dhuhr: '11:57', Asr: '15:11', Maghrib: '17:37', Isha: '18:54' } },
+      makkah:      { name: 'مكة المكرمة',     arCountry: 'السعودية',   en: 'Makkah',       country: 'Saudi Arabia',   method: 4,  currency: 'ريال', fallback: { Fajr: '05:26', Sunrise: '06:48', Dhuhr: '12:34', Asr: '15:54', Maghrib: '18:24', Isha: '19:54' } },
+      madinah:     { name: 'المدينة المنورة', arCountry: 'السعودية',   en: 'Madinah',      country: 'Saudi Arabia',   method: 4,  currency: 'ريال', fallback: { Fajr: '05:24', Sunrise: '06:47', Dhuhr: '12:33', Asr: '15:50', Maghrib: '18:20', Isha: '19:50' } },
+      riyadh:      { name: 'الرياض',          arCountry: 'السعودية',   en: 'Riyadh',       country: 'Saudi Arabia',   method: 4,  currency: 'ريال', fallback: { Fajr: '04:58', Sunrise: '06:22', Dhuhr: '12:06', Asr: '15:24', Maghrib: '17:53', Isha: '19:23' } },
+      jeddah:      { name: 'جدة',             arCountry: 'السعودية',   en: 'Jeddah',       country: 'Saudi Arabia',   method: 4,  currency: 'ريال', fallback: { Fajr: '05:28', Sunrise: '06:50', Dhuhr: '12:36', Asr: '15:56', Maghrib: '18:26', Isha: '19:56' } },
+      dammam:      { name: 'الدمام',          arCountry: 'السعودية',   en: 'Dammam',       country: 'Saudi Arabia',   method: 4,  currency: 'ريال', fallback: { Fajr: '04:44', Sunrise: '06:09', Dhuhr: '11:53', Asr: '15:10', Maghrib: '17:39', Isha: '19:09' } },
+      dubai:       { name: 'دبي',             arCountry: 'الإمارات',   en: 'Dubai',        country: 'UAE',            method: 16, currency: 'درهم', fallback: { Fajr: '05:21', Sunrise: '06:44', Dhuhr: '12:31', Asr: '15:48', Maghrib: '18:19', Isha: '19:49' } },
+      abudhabi:    { name: 'أبوظبي',          arCountry: 'الإمارات',   en: 'Abu Dhabi',    country: 'UAE',            method: 16, currency: 'درهم', fallback: { Fajr: '05:25', Sunrise: '06:48', Dhuhr: '12:35', Asr: '15:52', Maghrib: '18:23', Isha: '19:53' } },
+      kuwait:      { name: 'الكويت',          arCountry: 'الكويت',     en: 'Kuwait City',  country: 'Kuwait',         method: 9,  currency: 'دينار', fallback: { Fajr: '04:52', Sunrise: '06:18', Dhuhr: '12:01', Asr: '15:17', Maghrib: '17:45', Isha: '19:15' } },
+      doha:        { name: 'الدوحة',          arCountry: 'قطر',        en: 'Doha',         country: 'Qatar',          method: 10, currency: 'ريال', fallback: { Fajr: '04:42', Sunrise: '06:06', Dhuhr: '11:51', Asr: '15:09', Maghrib: '17:38', Isha: '19:08' } },
+      manama:      { name: 'المنامة',         arCountry: 'البحرين',    en: 'Manama',       country: 'Bahrain',        method: 4,  currency: 'دينار', fallback: { Fajr: '04:44', Sunrise: '06:08', Dhuhr: '11:52', Asr: '15:09', Maghrib: '17:38', Isha: '19:08' } },
+      muscat:      { name: 'مسقط',            arCountry: 'عُمان',      en: 'Muscat',       country: 'Oman',           method: 4,  currency: 'ريال', fallback: { Fajr: '05:10', Sunrise: '06:32', Dhuhr: '12:18', Asr: '15:36', Maghrib: '18:06', Isha: '19:36' } },
+      amman:       { name: 'عمّان',           arCountry: 'الأردن',     en: 'Amman',        country: 'Jordan',         method: 3,  currency: 'دينار', fallback: { Fajr: '05:35', Sunrise: '07:02', Dhuhr: '12:45', Asr: '15:59', Maghrib: '18:26', Isha: '19:45' } },
+      jerusalem:   { name: 'القدس',           arCountry: 'فلسطين',     en: 'Jerusalem',    country: 'Palestine',      method: 3,  currency: 'شيكل', fallback: { Fajr: '04:40', Sunrise: '06:07', Dhuhr: '11:50', Asr: '15:04', Maghrib: '17:31', Isha: '18:50' } },
+      beirut:      { name: 'بيروت',           arCountry: 'لبنان',      en: 'Beirut',       country: 'Lebanon',        method: 3,  currency: 'ليرة', fallback: { Fajr: '04:39', Sunrise: '06:08', Dhuhr: '11:49', Asr: '15:01', Maghrib: '17:27', Isha: '18:48' } },
+      damascus:    { name: 'دمشق',            arCountry: 'سوريا',      en: 'Damascus',     country: 'Syria',          method: 3,  currency: 'ليرة', fallback: { Fajr: '05:34', Sunrise: '07:03', Dhuhr: '12:45', Asr: '15:57', Maghrib: '18:24', Isha: '19:45' } },
+      baghdad:     { name: 'بغداد',           arCountry: 'العراق',     en: 'Baghdad',      country: 'Iraq',           method: 3,  currency: 'دينار', fallback: { Fajr: '05:06', Sunrise: '06:34', Dhuhr: '12:16', Asr: '15:29', Maghrib: '17:56', Isha: '19:16' } },
+      casablanca:  { name: 'الدار البيضاء',   arCountry: 'المغرب',     en: 'Casablanca',   country: 'Morocco',        method: 21, currency: 'درهم', fallback: { Fajr: '05:32', Sunrise: '07:00', Dhuhr: '12:43', Asr: '15:56', Maghrib: '18:22', Isha: '19:42' } },
+      rabat:       { name: 'الرباط',          arCountry: 'المغرب',     en: 'Rabat',        country: 'Morocco',        method: 21, currency: 'درهم', fallback: { Fajr: '05:30', Sunrise: '06:58', Dhuhr: '12:40', Asr: '15:53', Maghrib: '18:19', Isha: '19:39' } },
+      algiers:     { name: 'الجزائر',         arCountry: 'الجزائر',    en: 'Algiers',      country: 'Algeria',        method: 19, currency: 'دينار', fallback: { Fajr: '05:52', Sunrise: '07:22', Dhuhr: '13:02', Asr: '16:12', Maghrib: '18:38', Isha: '19:59' } },
+      tunis:       { name: 'تونس',            arCountry: 'تونس',       en: 'Tunis',        country: 'Tunisia',        method: 18, currency: 'دينار', fallback: { Fajr: '05:24', Sunrise: '06:54', Dhuhr: '12:34', Asr: '15:44', Maghrib: '18:10', Isha: '19:31' } },
+      tripoli:     { name: 'طرابلس',          arCountry: 'ليبيا',      en: 'Tripoli',      country: 'Libya',          method: 5,  currency: 'دينار', fallback: { Fajr: '06:06', Sunrise: '07:34', Dhuhr: '13:18', Asr: '16:31', Maghrib: '18:58', Isha: '20:17' } },
+      khartoum:    { name: 'الخرطوم',         arCountry: 'السودان',    en: 'Khartoum',     country: 'Sudan',          method: 5,  currency: 'جنيه', fallback: { Fajr: '04:48', Sunrise: '06:08', Dhuhr: '11:57', Asr: '15:18', Maghrib: '17:48', Isha: '19:01' } },
+      sanaa:       { name: 'صنعاء',           arCountry: 'اليمن',      en: 'Sanaa',        country: 'Yemen',          method: 4,  currency: 'ريال', fallback: { Fajr: '05:06', Sunrise: '06:26', Dhuhr: '12:14', Asr: '15:35', Maghrib: '18:05', Isha: '19:35' } },
+      istanbul:    { name: 'إسطنبول',         arCountry: 'تركيا',      en: 'Istanbul',     country: 'Turkey',         method: 13, currency: 'ليرة', fallback: { Fajr: '06:00', Sunrise: '07:35', Dhuhr: '13:15', Asr: '16:20', Maghrib: '18:45', Isha: '20:10' } },
+      london:      { name: 'لندن',            arCountry: 'بريطانيا',   en: 'London',       country: 'United Kingdom', method: 3,  currency: '£',    fallback: { Fajr: '05:15', Sunrise: '07:05', Dhuhr: '12:15', Asr: '15:05', Maghrib: '17:25', Isha: '19:05' } },
+      paris:       { name: 'باريس',           arCountry: 'فرنسا',      en: 'Paris',        country: 'France',         method: 12, currency: '€',    fallback: { Fajr: '06:10', Sunrise: '07:55', Dhuhr: '13:05', Asr: '15:55', Maghrib: '18:15', Isha: '19:50' } },
+      newyork:     { name: 'نيويورك',         arCountry: 'أمريكا',     en: 'New York',     country: 'United States',  method: 2,  currency: '$',    fallback: { Fajr: '05:25', Sunrise: '06:55', Dhuhr: '12:10', Asr: '15:20', Maghrib: '17:35', Isha: '18:55' } }
     };
 
     const PRAYERS = [
@@ -2319,6 +2982,65 @@
           { text: 'اللهم رحمتَكَ أرجو فلا تَكِلْني إلى نفسي طَرْفَةَ عَيْنٍ، وأَصْلِحْ لي شأني كُلَّهُ، لا إلهَ إِلَّا أَنْتَ.', ref: 'مختصر النصيحة ص 88 • دعاء الكرب' },
           { text: '﴿رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ﴾.', ref: 'مختصر النصيحة ص 184 • الحشر: 10' },
           { text: 'اللهم اقسِمْ لنا مِنْ خشيتك ما تحولُ به بيننا وبين معاصيك، ومن طاعتِك ما تُبَلِّغُنا به جنتك، ومن اليقينِ ما تُهَوِّنُ به علينا مصائبَ الدنيا.', ref: 'مختصر النصيحة ص 180 • الحزب السابع' }
+        ]
+      }
+    };
+
+
+    // ===================== MOOD-BASED DUAS (MUKHTASAR AL-NASIHAA & HISN AL-MUSLIM) =====================
+    const MOOD_DUAS = {
+      anxious: {
+        label: 'قلق وتوتر',
+        items: [
+          { id: 'm_anx_1', text: 'اللهم إني أعوذ بك من الهمِّ والحَزَن، والعجزِ والكسل، والبخلِ والجبن، وضَلَعِ الدَّيْنِ وغَلَبةِ الرجال.', ref: 'مختصر النصيحة • أذكار الصباح والمساء' },
+          { id: 'm_anx_2', text: 'يا حَيُّ يا قيُّومُ برحمتك أستغيث، أصلح لي شأني كلَّه، ولا تكلني إلى نفسي طرفةَ عين.', ref: 'مختصر النصيحة • تفريج الهم' },
+          { id: 'm_anx_3', text: 'حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم (سبع مرات).', ref: 'مختصر النصيحة • أذكار الصباح والمساء' }
+        ]
+      },
+      sad: {
+        label: 'حزن وضيق',
+        items: [
+          { id: 'm_sad_1', text: 'لا إله إلا أنت سبحانك إني كنت من الظالمين.', ref: 'مختصر النصيحة • دعوة ذي النون' },
+          { id: 'm_sad_2', text: 'اللهم إني عبدك، ابن عبدك، ابن أمتك، ناصيتي بيدك، ماضٍ فيَّ حكمك، عدلٌ فيَّ قضاؤك، أسألك بكل اسم هو لك أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي.', ref: 'مختصر النصيحة • دعاء الهم والحزن' },
+          { id: 'm_sad_3', text: 'لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم.', ref: 'مختصر النصيحة ص 87 • دعاء الكرب' }
+        ]
+      },
+      grateful: {
+        label: 'شكر وامتنان',
+        items: [
+          { id: 'm_grt_1', text: 'اللهم ما أصبح بي من نعمة أو بأحدٍ من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.', ref: 'مختصر النصيحة • أذكار الصباح' },
+          { id: 'm_grt_2', text: 'اللهم أعنّي على ذكرك وشكرك وحسن عبادتك.', ref: 'مختصر النصيحة • دبر الصلوات' },
+          { id: 'm_grt_3', text: '﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ﴾.', ref: 'مختصر النصيحة ص 182 • الأحقاف: 15' }
+        ]
+      },
+      tired: {
+        label: 'فتور وتعب',
+        items: [
+          { id: 'm_trd_1', text: 'اللهم إني أعوذ بك من العجز والكسل، والجبن والبخل، والهرم وعذاب القبر.', ref: 'مختصر النصيحة • الحزب الرابع' },
+          { id: 'm_trd_2', text: 'لا حول ولا قوة إلا بالله العلي العظيم — كنز من كنوز الجنة.', ref: 'مختصر النصيحة • الباقيات الصالحات' },
+          { id: 'm_trd_3', text: 'اللهم آتِ نفسي تقواها، وزكّها أنت خير من زكاها، أنت وليّها ومولاها.', ref: 'مختصر النصيحة • جوامع الدعاء' }
+        ]
+      },
+      rizq: {
+        label: 'طلب الرزق',
+        items: [
+          { id: 'm_rzq_1', text: 'اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمّن سواك.', ref: 'مختصر النصيحة • قضاء الدين والرزق' },
+          { id: 'm_rzq_2', text: 'اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.', ref: 'مختصر النصيحة • بعد صلاة الفجر' },
+          { id: 'm_rzq_3', text: 'اللهم إني أسألك الهدى والتقى والعفاف والغنى.', ref: 'مختصر النصيحة ص 179 • الحزب السادس' }
+        ]
+      },
+      sleep: {
+        label: 'قبل النوم',
+        items: [
+          { id: 'm_slp_1', text: 'باسمك ربي وضعتُ جنبي، وبك أرفعه، إن أمسكتَ نفسي فارحمها، وإن أرسلتَها فاحفظها بما تحفظ به عبادك الصالحين.', ref: 'مختصر النصيحة • أذكار النوم' },
+          { id: 'm_slp_2', text: 'اللهم قني عذابك يوم تبعث عبادك (ثلاث مرات).', ref: 'مختصر النصيحة • أذكار النوم' }
+        ]
+      },
+      qadr: {
+        label: 'ليلة القدر',
+        items: [
+          { id: 'm_qdr_1', text: 'اللهم إنك عفوٌّ تحب العفو فاعفُ عني.', ref: 'مختصر النصيحة ص 110 • ليلة القدر' },
+          { id: 'm_qdr_2', text: '﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾.', ref: 'مختصر النصيحة ص 167 • البقرة: 201' }
         ]
       }
     };
@@ -2486,6 +3208,7 @@
         shabanTasks: {},
         wirdDone: {},
         challengeDone: false,
+        excused: false,
         sadaqah: 0
       };
     }
@@ -2517,6 +3240,15 @@
         adhkarCat: 'morning',
         adhkarIdx: 0,
         activeDuaCat: 'fasting',
+        activeMood: null,
+        duaSearch: '',
+        favDuas: [],
+        qadaList: [],
+        customCity: null,
+        sunnahOpen: false,
+        wakeLockEnabled: true,
+        onboardingDone: false,
+        installDismissed: false,
         days
       };
     }
@@ -2618,7 +3350,9 @@
       const statusEl = document.getElementById('api-status-label');
       const cacheKey = state.city === 'gps' && state.gpsCoords
         ? `${TIMINGS_CACHE_KEY}_gps_${state.gpsCoords.lat.toFixed(2)}_${state.gpsCoords.lon.toFixed(2)}_${year}_${month}`
-        : `${TIMINGS_CACHE_KEY}_${state.city}_${year}_${month}`;
+        : (state.city === 'custom' && state.customCity
+          ? `${TIMINGS_CACHE_KEY}_custom_${state.customCity.en}_${state.customCity.country}_${year}_${month}`
+          : `${TIMINGS_CACHE_KEY}_${state.city}_${year}_${month}`);
 
       try {
         const cachedRaw = localStorage.getItem(cacheKey);
@@ -2639,6 +3373,8 @@
         let url = '';
         if (state.city === 'gps' && state.gpsCoords) {
           url = `https://api.aladhan.com/v1/calendar/${year}/${month}?latitude=${state.gpsCoords.lat}&longitude=${state.gpsCoords.lon}&method=5`;
+        } else if (state.city === 'custom' && state.customCity) {
+          url = `https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=${encodeURIComponent(state.customCity.en)}&country=${encodeURIComponent(state.customCity.country)}&method=5`;
         } else {
           const c = CITIES[state.city] || CITIES.cairo;
           url = `https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=${encodeURIComponent(c.en)}&country=${encodeURIComponent(c.country)}&method=${c.method}`;
@@ -2730,7 +3466,8 @@
     function computeSmartDayProgress(dayNum = null) {
       const d = getDay(dayNum);
       const rel = getDayRelation(dayNum);
-      if (rel === 'future') return { pct: 0, doneUnlocked: 0, totalUnlocked: 0 };
+      if (rel === 'future') return { pct: 0, doneUnlocked: 0, totalUnlocked: 0, excused: false };
+      if (d.excused) return { pct: 100, doneUnlocked: 0, totalUnlocked: 0, excused: true };
       const unlockedPrayers = PRAYERS.filter(p => getPrayerLockStatus(p, dayNum).unlocked);
       const doneUnlocked = unlockedPrayers.filter(p => d.prayers[p.id]).length;
       const totalUnlocked = unlockedPrayers.length;
@@ -2810,6 +3547,7 @@
       // Only once per minute, check if a prayer boundary crossed to update Auto Theme & unlock status
       const curMin = getNowMinutes();
       if (curMin !== lastMinuteChecked) {
+        updateDaylightArc();
         lastMinuteChecked = curMin;
         applyTheme();
         const prayerMins = [
@@ -2827,12 +3565,51 @@
     }
 
     // ===================== TARGETED RENDERERS =====================
+    function getActiveCityDisplayName() {
+      if (state.city === 'gps') return state.gpsLabel || 'موقعي (GPS)';
+      if (state.city === 'custom' && state.customCity) return state.customCity.name || state.customCity.en;
+      return CITIES[state.city]?.name || 'القاهرة';
+    }
+
+    function updateDaylightArc() {
+      const dot = document.getElementById('daylight-arc-dot');
+      const glow = document.getElementById('daylight-arc-glow');
+      const prog = document.getElementById('daylight-arc-progress');
+      const lbl = document.getElementById('daylight-arc-label');
+      if (!dot || !prog) return;
+      const fajrM = parseMinutes(todayTimings.Fajr);
+      const ishaM = parseMinutes(todayTimings.Isha);
+      const nowM = getNowMinutes();
+      let t = 0;
+      if (nowM >= ishaM) t = 1;
+      else if (nowM > fajrM) t = Math.min(1, Math.max(0, (nowM - fajrM) / Math.max(1, ishaM - fajrM)));
+      // Quadratic Bezier point for M 14 40 Q 130 -6 246 40
+      const omt = 1 - t;
+      const x = omt * omt * 14 + 2 * omt * t * 130 + t * t * 246;
+      const y = omt * omt * 40 + 2 * omt * t * (-6) + t * t * 40;
+      dot.setAttribute('cx', x.toFixed(1));
+      dot.setAttribute('cy', y.toFixed(1));
+      if (glow) { glow.setAttribute('cx', x.toFixed(1)); glow.setAttribute('cy', y.toFixed(1)); }
+      prog.setAttribute('stroke-dashoffset', (252 * (1 - t)).toFixed(1));
+      if (lbl) {
+        if (nowM < fajrM) lbl.textContent = 'وقت السحر والقيام';
+        else if (nowM < parseMinutes(todayTimings.Maghrib)) lbl.textContent = `مضى ${Math.round(t * 100)}% من اليوم`;
+        else lbl.textContent = 'أمسية رمضانية مباركة';
+      }
+    }
+
     function renderHeaderAndHeroStatic() {
       const rStat = computeRamadanStatus(state.hijriOffset);
       document.getElementById('header-hijri-text').textContent = rStat.todayHijri.arFormatted;
-      document.getElementById('header-city-name').textContent = state.city === 'gps'
-        ? state.gpsLabel
-        : (CITIES[state.city]?.name || 'القاهرة');
+      document.getElementById('header-city-name').textContent = getActiveCityDisplayName();
+      const modePill = document.getElementById('header-mode-pill');
+      const modeLbl = document.getElementById('header-mode-label');
+      if (modePill && modeLbl) {
+        const isRam = state.plannerMode === 'ramadan';
+        modeLbl.textContent = isRam ? 'رمضان' : 'شعبان';
+        modePill.classList.toggle('is-ramadan', isRam);
+      }
+      updateDaylightArc();
 
       const statusEl = document.getElementById('ramadan-status-text');
       if (rStat.inRamadan) {
@@ -2853,10 +3630,24 @@
       const rel = getDayRelation();
       const prog = computeSmartDayProgress();
 
-      // Mode toggle UI
-      document.querySelectorAll('#planner-mode-bar .mode-switch-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === state.plannerMode);
-      });
+      // Excuse Mode Button & Banner
+      const excBtn = document.getElementById('btn-toggle-excuse');
+      if (excBtn) {
+        excBtn.classList.toggle('active', !!d.excused);
+        excBtn.textContent = d.excused ? 'عذر شرعي ✓' : 'وضع العذر';
+        excBtn.disabled = (rel === 'future');
+      }
+      const excBanner = document.getElementById('excuse-day-banner');
+      if (excBanner) {
+        if (d.excused) {
+          excBanner.innerHTML = `<div class="excuse-banner"><span><strong>وضع العذر مفعّل:</strong> سلسلتك محفوظة (100%)، والأذكار والدعاء والصدقة ما زالت متاحة لك.</span><button type="button" class="btn btn-sm" data-action="switch-tab" data-tab="month">القضاء</button></div>`;
+        } else {
+          excBanner.innerHTML = '';
+        }
+      }
+
+      // Contextual Smart Focus Card ("ماذا أفعل الآن؟")
+      renderSmartFocusCard();
 
       if (isShaban) {
         const off = state.shabanOffset || 0;
@@ -2874,8 +3665,12 @@
       badgeEl.textContent = isShaban ? (rel === 'today' ? 'شعبان' : 'يوم سابق') : (rel === 'today' ? 'اليوم' : (rel === 'past' ? 'سابق' : 'قادم'));
       badgeEl.className = rel === 'today' ? 'badge badge-primary' : (rel === 'future' ? 'badge badge-gold' : 'badge');
 
-      document.getElementById('smart-progress-text').textContent = `الإنجاز: ${prog.pct}%`;
-      document.getElementById('prayers-counter-badge').textContent = `${prog.doneUnlocked} / ${prog.totalUnlocked}`;
+      document.getElementById('smart-progress-text').textContent = prog.excused ? 'سلسلتك محفوظة ✓' : `الإنجاز: ${prog.pct}%`;
+      document.getElementById('prayers-counter-badge').textContent = prog.excused ? 'وضع العذر' : `${prog.doneUnlocked} / ${prog.totalUnlocked}`;
+      const pListEl = document.getElementById('prayers-list');
+      const nListEl = document.getElementById('night-prayers-list');
+      if (pListEl) pListEl.classList.toggle('is-excused', !!d.excused);
+      if (nListEl) nListEl.classList.toggle('is-excused', !!d.excused);
 
       const noticeEl = document.getElementById('day-relation-notice');
       if (rel === 'future') {
@@ -2971,17 +3766,13 @@
         shabanCard.style.display = 'none';
       }
 
-      // Daily Good Deed
-      const deedIdx = isShaban ? (new Date().getDate() - 1) : (state.currentDay - 1);
-      const deedText = GOOD_DEEDS[Math.abs(deedIdx) % GOOD_DEEDS.length];
-      document.getElementById('challenge-status-badge').textContent = d.challengeDone ? 'تم الإنجاز ✓' : 'قيد التنفيذ';
-      document.getElementById('challenge-status-badge').className = d.challengeDone ? 'badge badge-gold' : 'badge';
-      document.getElementById('challenge-body').innerHTML = `
-        <p class="challenge-text">${deedText}</p>
-        <button type="button" class="btn btn-full ${d.challengeDone ? '' : 'btn-primary'}" data-action="toggle-challenge">
-          ${d.challengeDone ? 'تراجع عن الإنجاز' : 'أتممتُ عمل الخير اليوم ✓'}
-        </button>
-      `;
+      // Sunnah Accordion state
+      const sunCard = document.getElementById('sunnah-accordion-card');
+      if (sunCard) {
+        sunCard.classList.toggle('accordion-open', !!state.sunnahOpen);
+        const headBtn = sunCard.querySelector('.accordion-head');
+        if (headBtn) headBtn.setAttribute('aria-expanded', state.sunnahOpen ? 'true' : 'false');
+      }
     }
 
     function renderKhatmaTab() {
@@ -3127,7 +3918,131 @@
       updateTasbihBeads(count);
     }
 
+    function getAllDuasFlat() {
+      const list = [];
+      Object.entries(DUAS_DATA).forEach(([catKey, cat]) => {
+        (cat.items || []).forEach((item, i) => {
+          list.push({ id: `${catKey}_${i}`, text: item.text, ref: item.ref || '', catKey, idx: i });
+        });
+      });
+      Object.entries(MOOD_DUAS).forEach(([mKey, mood]) => {
+        (mood.items || []).forEach((item, i) => {
+          list.push({ id: item.id, text: item.text, ref: item.ref || '', moodKey: mKey, idx: i });
+        });
+      });
+      return list;
+    }
+
+    function renderDuaCardHtml(item) {
+      const isFav = (state.favDuas || []).includes(item.id);
+      return `
+        <div class="dua-item">
+          <p>${item.text}</p>
+          <div class="dua-item-foot">
+            <span>${item.ref || ''}</span>
+            <div class="dua-actions-row">
+              <button type="button" class="dua-fav-btn ${isFav ? 'active' : ''}" data-action="toggle-fav-dua" data-id="${item.id}" aria-label="حفظ في المفضلة" title="المفضلة">${isFav ? '♥' : '♡'}</button>
+              <button type="button" class="btn btn-sm" data-action="copy-dua-id" data-id="${item.id}">نسخ</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSmartFocusCard() {
+      const box = document.getElementById('smart-focus-card');
+      if (!box) return;
+      const nowM = getNowMinutes();
+      const fajrM = parseMinutes(todayTimings.Fajr);
+      const sunM = parseMinutes(todayTimings.Sunrise);
+      const dhuhrM = parseMinutes(todayTimings.Dhuhr);
+      const asrM = parseMinutes(todayTimings.Asr);
+      const maghM = parseMinutes(todayTimings.Maghrib);
+      const ishaM = parseMinutes(todayTimings.Isha);
+      const d = getDay();
+
+      let eyebrow = 'التركيز الآن';
+      let title = 'ورد القرآن اليومي';
+      let sub = 'حافظ على وردك اليومي بصفحات يسيرة بعد كل صلاة.';
+      let btnText = 'افتح الختمة';
+      let action = 'switch-tab';
+      let extra = 'data-tab="khatma"';
+
+      if (nowM < fajrM) {
+        eyebrow = 'وقت السحر والبركة';
+        title = 'ركعتا قيام الليل والاستغفار بالأسحار';
+        sub = 'أقرب ما يكون الرب من العبد في جوف الليل الآخر.';
+        btnText = 'أدعية الليل';
+        action = 'open-mood-modal';
+        extra = 'data-mood="qadr"';
+      } else if (nowM < sunM + 20) {
+        eyebrow = 'بداية يوم مبارك';
+        title = d.adhkarDone?.morning ? 'أتممت أذكار الصباح ✓ — تابع ورد الفجر' : 'أذكار الصباح من مختصر النصيحة';
+        sub = 'حصّن يومك بالأذكار المأثورة بعد صلاة الفجر.';
+        btnText = 'افتح الأذكار';
+        action = 'jump-adhkar-cat';
+        extra = 'data-cat="morning"';
+      } else if (nowM < dhuhrM - 15) {
+        eyebrow = 'وقت الضحى';
+        title = d.sunnah?.duha ? 'أتممت الضحى ✓ — قدّم صدقة اليوم' : 'صلاة الضحى وورد القرآن';
+        sub = 'ركعتان تجزئان عن صدقة كل مِفصل في بدنك.';
+        btnText = d.sunnah?.duha ? 'حصالة الصدقة' : 'افتح السنن';
+        action = d.sunnah?.duha ? 'switch-tab' : 'open-sunnah-accordion';
+        extra = d.sunnah?.duha ? 'data-tab="sadaqah"' : '';
+      } else if (nowM < asrM) {
+        eyebrow = 'منتصف النهار';
+        title = 'ورد الظهيرة والتسبيح الخفيف';
+        sub = 'جدّد نشاط قلبك بـ 4 صفحات من المصحف أو 33 تسبيحة.';
+        btnText = 'افتح الختمة';
+        action = 'switch-tab';
+        extra = 'data-tab="khatma"';
+      } else if (nowM < maghM - 45) {
+        eyebrow = 'بعد العصر';
+        title = d.adhkarDone?.evening ? 'أتممت أذكار المساء ✓ — استعد للإفطار' : 'أذكار المساء من مختصر النصيحة';
+        sub = 'وقتها من بعد العصر حتى الغروب، وتُحصّن المساء والليل.';
+        btnText = 'أذكار المساء';
+        action = 'jump-adhkar-cat';
+        extra = 'data-cat="evening"';
+      } else if (nowM < maghM) {
+        eyebrow = 'ساعة إجابة قبل الإفطار';
+        title = 'ادعُ الآن — للصائم دعوة لا تُرد';
+        sub = `متبقي ${Math.max(1, maghM - nowM)} دقيقة على أذان المغرب في ${getActiveCityDisplayName()}.`;
+        btnText = 'دعاء الإفطار';
+        action = 'open-dua-modal';
+        extra = 'data-cat="fasting"';
+      } else if (nowM < ishaM) {
+        eyebrow = 'بعد الإفطار';
+        title = 'ذَهَبَ الظَّمَأُ وابتلّت العروق';
+        sub = 'اغتنم الوقت بين المغرب والعشاء بالذكر والهدوء.';
+        btnText = 'السبحة';
+        action = 'switch-tab';
+        extra = 'data-tab="dhikr"';
+      } else {
+        eyebrow = 'قيام الليل والسكينة';
+        title = 'التراويح، الوتر، وأذكار النوم';
+        sub = 'اختم يومك بركعات خاشعة ودعاء جامع قبل النوم.';
+        btnText = 'أذكار النوم';
+        action = 'jump-adhkar-cat';
+        extra = 'data-cat="sleep"';
+      }
+
+      box.innerHTML = `
+        <div class="focus-now-left">
+          <span class="focus-now-eyebrow">✦ ${eyebrow}</span>
+          <div class="focus-now-title">${title}</div>
+          <div class="focus-now-sub">${sub}</div>
+        </div>
+        <button type="button" class="focus-now-cta" data-action="${action}" ${extra}>${btnText}</button>
+      `;
+    }
+
     function renderDuasQuickCards() {
+      const moodStrip = document.getElementById('mood-quick-strip');
+      if (moodStrip) {
+        moodStrip.innerHTML = Object.entries(MOOD_DUAS).map(([k, m]) => `
+          <button type="button" class="mood-chip" data-action="open-mood-modal" data-mood="${k}">${m.label}</button>
+        `).join('');
+      }
       const host = document.getElementById('duas-quick-cards');
       if (!host) return;
       host.innerHTML = Object.entries(DUAS_DATA).map(([k, cat]) => `
@@ -3144,17 +4059,27 @@
     function openDuasModal(catKey) {
       const cat = DUAS_DATA[catKey] || Object.values(DUAS_DATA)[0];
       if (!cat) return;
+      const modal = document.getElementById('duas-modal');
+      modal.dataset.mode = 'cat';
+      modal.dataset.key = catKey;
       document.getElementById('duas-modal-title').textContent = cat.title || 'الأدعية المأثورة';
-      document.getElementById('duas-modal-body').innerHTML = (cat.items || []).map((item, i) => `
-        <div class="dua-item">
-          <p>${item.text}</p>
-          <div class="dua-item-foot">
-            <span>${item.ref || ''}</span>
-            <button type="button" class="btn btn-sm" data-action="copy-dua" data-cat="${catKey}" data-idx="${i}">نسخ</button>
-          </div>
-        </div>
-      `).join('');
-      document.getElementById('duas-modal').classList.add('open');
+      document.getElementById('duas-modal-body').innerHTML = (cat.items || []).map((item, i) =>
+        renderDuaCardHtml({ id: `${catKey}_${i}`, text: item.text, ref: item.ref || '' })
+      ).join('');
+      modal.classList.add('open');
+    }
+
+    function openMoodModal(moodKey) {
+      const mood = MOOD_DUAS[moodKey];
+      if (!mood) return;
+      const modal = document.getElementById('duas-modal');
+      modal.dataset.mode = 'mood';
+      modal.dataset.key = moodKey;
+      document.getElementById('duas-modal-title').textContent = `أدعية ${mood.label}`;
+      document.getElementById('duas-modal-body').innerHTML = (mood.items || []).map(item =>
+        renderDuaCardHtml(item)
+      ).join('');
+      modal.classList.add('open');
     }
 
     function closeDuasModal() {
@@ -3163,21 +4088,40 @@
     }
 
     function renderDuasSub() {
+      const moodBar = document.getElementById('mood-chips-bar');
+      if (moodBar) {
+        moodBar.innerHTML = Object.entries(MOOD_DUAS).map(([k, m]) => `
+          <button type="button" class="mood-chip ${state.activeMood === k ? 'active' : ''}" data-action="select-mood" data-mood="${k}">${m.label}</button>
+        `).join('');
+      }
       const cats = Object.keys(DUAS_DATA);
-      const activeCat = DUAS_DATA[state.activeDuaCat] ? state.activeDuaCat : cats[0];
-      document.getElementById('duas-cat-chips').innerHTML = cats.map(k =>
-        `<button type="button" class="chip ${k === activeCat ? 'active' : ''}" data-action="select-dua-cat" data-cat="${k}">${DUAS_DATA[k].title}</button>`
-      ).join('');
-      const items = DUAS_DATA[activeCat].items || [];
-      document.getElementById('duas-list-box').innerHTML = items.map((item, i) => `
-        <div class="dua-item">
-          <p>${item.text}</p>
-          <div class="dua-item-foot">
-            <span>${item.ref}</span>
-            <button type="button" class="btn btn-sm" data-action="copy-dua" data-cat="${activeCat}" data-idx="${i}">نسخ</button>
-          </div>
-        </div>
-      `).join('');
+      const favCount = (state.favDuas || []).length;
+      const chipsHtml = [
+        `<button type="button" class="chip ${!state.activeMood && state.activeDuaCat === 'favs' ? 'active' : ''}" data-action="select-dua-cat" data-cat="favs">المفضلة (${favCount})</button>`,
+        ...cats.map(k => `<button type="button" class="chip ${!state.activeMood && k === state.activeDuaCat ? 'active' : ''}" data-action="select-dua-cat" data-cat="${k}">${DUAS_DATA[k].title}</button>`)
+      ];
+      document.getElementById('duas-cat-chips').innerHTML = chipsHtml.join('');
+
+      const q = (state.duaSearch || '').trim();
+      let items = [];
+      if (q) {
+        items = getAllDuasFlat().filter(d => d.text.includes(q) || (d.ref && d.ref.includes(q)));
+      } else if (state.activeMood && MOOD_DUAS[state.activeMood]) {
+        items = MOOD_DUAS[state.activeMood].items;
+      } else if (state.activeDuaCat === 'favs') {
+        const favSet = new Set(state.favDuas || []);
+        items = getAllDuasFlat().filter(d => favSet.has(d.id));
+      } else {
+        const activeCat = DUAS_DATA[state.activeDuaCat] ? state.activeDuaCat : cats[0];
+        items = (DUAS_DATA[activeCat].items || []).map((it, i) => ({ id: `${activeCat}_${i}`, text: it.text, ref: it.ref || '' }));
+      }
+
+      const box = document.getElementById('duas-list-box');
+      if (!items.length) {
+        box.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);font-size:13px;">${state.activeDuaCat === 'favs' && !q ? 'لم تحفظ أدعية في المفضلة بعد — اضغط ♡ لحفظ أي دعاء.' : 'لا توجد نتائج مطابقة للبحث.'}</div>`;
+      } else {
+        box.innerHTML = items.map(renderDuaCardHtml).join('');
+      }
     }
 
     function renderSadaqahTab() {
@@ -3252,6 +4196,35 @@
       }
     }
 
+    function renderQadaTracker() {
+      const list = state.qadaList || [];
+      const total = list.length;
+      const done = list.filter(x => x.done).length;
+      const rem = total - done;
+      const badge = document.getElementById('qada-counter-badge');
+      const fill = document.getElementById('qada-prog-fill');
+      const box = document.getElementById('qada-list-box');
+      if (badge) badge.textContent = total === 0 ? 'لا يوجد قضاء ✓' : `${rem} متبقي من ${total}`;
+      if (fill) fill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+      if (!box) return;
+      if (!total) {
+        box.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:8px 0;">عند تفعيل «وضع العذر» في أي يوم من رمضان يُضاف تلقائياً هنا، أو يمكنك الإضافة يدوياً بالأعلى.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(item => `
+        <div class="qada-row ${item.done ? 'done' : ''}">
+          <div class="qada-info">
+            <span class="qada-title">${item.label}</span>
+            <span class="qada-reason">${item.reason}</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button type="button" class="btn btn-sm ${item.done ? '' : 'btn-primary'}" data-action="toggle-qada-item" data-id="${item.id}">${item.done ? 'تم القضاء ✓' : 'تم الصيام'}</button>
+            <button type="button" class="btn btn-sm btn-danger" data-action="delete-qada-item" data-id="${item.id}" aria-label="حذف">×</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function renderMonthTab() {
       let sumPct = 0;
       let activeDays = 0;
@@ -3259,38 +4232,83 @@
       for (let i = 1; i <= 30; i++) {
         const rel = getDayRelation(i);
         const p = computeSmartDayProgress(i);
+        const isOddLast10 = i >= 21 && i % 2 === 1;
         if (rel !== 'future') { sumPct += p.pct; activeDays++; }
         let cls = 'month-cell';
         if (rel === 'future') cls += ' future';
+        else if (p.excused) cls += ' excused-day';
         else if (p.pct >= 80) cls += ' done-high';
         else if (p.pct >= 45) cls += ' done-mid';
         else if (p.pct > 0) cls += ' done-low';
+        if (isOddLast10) cls += ' odd-night';
         if (i === state.currentDay) cls += ' current';
-        const fillPct = rel === 'future' ? 0 : Math.min(100, Math.max(0, p.pct));
-        const starHtml = (rel !== 'future' && p.pct >= 80) ? '<span class="month-star" aria-hidden="true">★</span>' : '';
+        const fillPct = (rel === 'future' || p.excused) ? 0 : Math.min(100, Math.max(0, p.pct));
+        const starHtml = (rel !== 'future' && !p.excused && p.pct >= 80) ? '<span class="month-star" aria-hidden="true">★</span>' : '';
+        const oddHtml = isOddLast10 ? '<span class="month-odd-tag" aria-hidden="true">وتر</span>' : '';
         const lockHtml = rel === 'future' ? '<span class="month-lock-ico" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>' : '';
         cells.push(`
-          <button type="button" class="${cls}" data-action="select-month-day" data-day="${i}" title="اليوم ${i} من رمضان">
+          <button type="button" class="${cls}" data-action="select-month-day" data-day="${i}" title="اليوم ${i} من رمضان${isOddLast10 ? ' (ليلة وترية)' : ''}">
             ${fillPct > 0 ? `<div class="month-light-fill" style="height:${fillPct}%"></div>` : ''}
+            ${oddHtml}
             ${starHtml}
             <span class="num">${i}</span>
-            ${rel === 'future' ? lockHtml : `<span class="month-pct num">${p.pct}%</span>`}
+            ${rel === 'future' ? lockHtml : `<span class="month-pct num">${p.excused ? 'عذر' : `${p.pct}%`}</span>`}
           </button>
         `);
       }
       const avg = activeDays ? Math.round(sumPct / activeDays) : 0;
       document.getElementById('month-avg-badge').textContent = `المتوسط: ${avg}%`;
       document.getElementById('month-grid').innerHTML = cells.join('');
+      renderQadaTracker();
+    }
+
+    function populateCitySelect(selEl) {
+      if (!selEl) return;
+      const customOpt = state.customCity
+        ? `<option value="custom">${state.customCity.name} (${state.customCity.country})</option>`
+        : '';
+      selEl.innerHTML = Object.entries(CITIES).map(([k, v]) => `<option value="${k}">${v.name} — ${v.arCountry || v.country}</option>`).join('') +
+        customOpt + `<option value="gps">موقعي عبر GPS</option>`;
+      selEl.value = state.city;
+    }
+
+    function renderCityPickerGrid(filterText = '') {
+      const grid = document.getElementById('city-picker-grid');
+      if (!grid) return;
+      const q = filterText.trim().toLowerCase();
+      const entries = Object.entries(CITIES).filter(([k, c]) => {
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q) || c.en.toLowerCase().includes(q) || (c.arCountry && c.arCountry.includes(q)) || c.country.toLowerCase().includes(q);
+      });
+      if (!entries.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:12.5px;padding:12px 0;">لم يتم العثور على المدينة — يمكنك إدخالها يدوياً بالأسفل.</div>`;
+        return;
+      }
+      grid.innerHTML = entries.map(([k, c]) => `
+        <button type="button" class="city-item-btn ${state.city === k ? 'active' : ''}" data-action="pick-city" data-city="${k}">
+          <span class="city-item-name">${c.name}</span>
+          <span class="city-item-sub">${c.arCountry || c.country}</span>
+        </button>
+      `).join('');
+    }
+
+    function openCityModal() {
+      const inp = document.getElementById('city-search-input');
+      if (inp) inp.value = '';
+      renderCityPickerGrid('');
+      document.getElementById('city-modal').classList.add('open');
+    }
+
+    function closeCityModal() {
+      const m = document.getElementById('city-modal');
+      if (m) m.classList.remove('open');
     }
 
     function renderSettingsUI() {
-      const sel = document.getElementById('city-select');
-      if (sel && sel.options.length === 0) {
-        sel.innerHTML = Object.entries(CITIES).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('') +
-          `<option value="gps">موقعي عبر GPS</option>`;
-      }
-      if (sel) sel.value = state.city;
-
+      populateCitySelect(document.getElementById('city-select'));
+      document.querySelectorAll('#settings-mode-bar .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === state.plannerMode);
+      });
       document.querySelectorAll('#theme-mode-bar .seg-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.mode === state.themeMode);
       });
@@ -3302,7 +4320,29 @@
         sndBtn.textContent = state.soundEnabled ? 'مفعّل' : 'متوقف';
         sndBtn.className = state.soundEnabled ? 'btn btn-sm btn-primary' : 'btn btn-sm';
       }
+      const wlBtn = document.getElementById('toggle-wakelock-btn');
+      if (wlBtn) {
+        wlBtn.textContent = state.wakeLockEnabled ? 'مفعّل' : 'متوقف';
+        wlBtn.className = state.wakeLockEnabled ? 'btn btn-sm btn-primary' : 'btn btn-sm';
+      }
     }
+
+    // Screen Wake Lock API (keeps screen awake on Dhikr & Khatma tabs)
+    let wakeLockSentinel = null;
+    async function syncWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      const shouldLock = state.wakeLockEnabled && (state.activeTab === 'dhikr' || state.activeTab === 'khatma') && document.visibilityState === 'visible';
+      if (shouldLock && !wakeLockSentinel) {
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+        } catch (e) {}
+      } else if (!shouldLock && wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+      }
+    }
+    document.addEventListener('visibilitychange', () => { syncWakeLock(); });
 
     function renderActiveTab() {
       document.querySelectorAll('.tab-panel').forEach(p => {
@@ -3317,6 +4357,7 @@
       else if (state.activeTab === 'dhikr') renderDhikrTab();
       else if (state.activeTab === 'sadaqah') renderSadaqahTab();
       else if (state.activeTab === 'month') renderMonthTab();
+      syncWakeLock();
     }
 
     // ===================== ACTIONS & SINGLE EVENT DELEGATION =====================
@@ -3348,6 +4389,233 @@
         case 'close-modal-backdrop':
           if (target.id === 'settings-modal') closeSettings();
           if (target.id === 'duas-modal') closeDuasModal();
+          if (target.id === 'city-modal') closeCityModal();
+          break;
+        case 'open-city-modal':
+          closeSettings();
+          openCityModal();
+          break;
+        case 'close-city-modal':
+          closeCityModal();
+          break;
+        case 'pick-city': {
+          const cKey = target.dataset.city;
+          if (cKey && CITIES[cKey]) {
+            state.city = cKey;
+            state.currency = CITIES[cKey].currency;
+            saveState();
+            todayTimings = getFallbackTimings();
+            renderHeaderAndHeroStatic();
+            renderSettingsUI();
+            renderActiveTab();
+            closeCityModal();
+            loadPrayerTimings();
+            showToast(`تم اختيار ${CITIES[cKey].name} وتحديث المواقيت ✓`, 'success');
+          }
+          break;
+        }
+        case 'save-custom-city': {
+          const cName = (document.getElementById('custom-city-name')?.value || '').trim();
+          const cCountry = (document.getElementById('custom-country-name')?.value || '').trim();
+          if (!cName || !cCountry) {
+            showToast('أدخل اسم المدينة والدولة أولاً.', 'warn');
+            return;
+          }
+          state.city = 'custom';
+          state.customCity = { name: cName, en: cName, country: cCountry };
+          saveState();
+          renderHeaderAndHeroStatic();
+          renderSettingsUI();
+          closeCityModal();
+          loadPrayerTimings();
+          showToast(`جاري جلب مواقيت ${cName}...`, 'success');
+          break;
+        }
+        case 'toggle-planner-mode': {
+          state.plannerMode = state.plannerMode === 'ramadan' ? 'shaban' : 'ramadan';
+          saveState();
+          renderHeaderAndHeroStatic();
+          renderSettingsUI();
+          renderActiveTab();
+          showToast(state.plannerMode === 'ramadan' ? 'تم التبديل إلى شهر رمضان' : 'تم التبديل إلى وضع شعبان (التدريب)', 'success');
+          break;
+        }
+        case 'toggle-sunnah-accordion':
+          state.sunnahOpen = !state.sunnahOpen;
+          saveState();
+          renderTodayTab();
+          break;
+        case 'open-sunnah-accordion':
+          state.sunnahOpen = true;
+          saveState();
+          renderTodayTab();
+          document.getElementById('sunnah-accordion-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          break;
+        case 'jump-adhkar-cat': {
+          const cat = target.dataset.cat || 'morning';
+          state.activeTab = 'dhikr';
+          state.dhikrView = 'adhkar';
+          state.adhkarCat = cat;
+          state.adhkarIdx = 0;
+          saveState();
+          renderActiveTab();
+          break;
+        }
+        case 'toggle-excuse-day': {
+          const rel = getDayRelation();
+          if (rel === 'future') { showToast('لا يمكن تعديل يوم مستقبلي.', 'warn'); return; }
+          const d = getDay();
+          d.excused = !d.excused;
+          if (!Array.isArray(state.qadaList)) state.qadaList = [];
+          if (state.plannerMode === 'ramadan') {
+            const qId = `ram_day_${state.currentDay}`;
+            if (d.excused) {
+              if (!state.qadaList.some(x => x.id === qId)) {
+                state.qadaList.unshift({ id: qId, label: `اليوم ${state.currentDay} من رمضان`, reason: 'عذر شرعي', done: false, ramadanDay: state.currentDay });
+              }
+              showToast('تم تفعيل وضع العذر وحفظ اليوم في سجل القضاء ✓', 'success');
+            } else {
+              state.qadaList = state.qadaList.filter(x => x.id !== qId);
+              showToast('تم إلغاء وضع العذر لهذا اليوم');
+            }
+          } else {
+            showToast(d.excused ? 'تم تفعيل وضع العذر لليوم ✓' : 'تم إلغاء وضع العذر');
+          }
+          feedbackTap(520, 15);
+          saveState();
+          renderTodayTab();
+          break;
+        }
+        case 'add-qada-manual': {
+          if (!Array.isArray(state.qadaList)) state.qadaList = [];
+          const reason = document.getElementById('qada-reason-select')?.value || 'عذر شرعي';
+          const num = state.qadaList.length + 1;
+          state.qadaList.unshift({ id: `q_${Date.now()}`, label: `يوم قضاء #${num}`, reason, done: false });
+          feedbackTap(560, 14);
+          saveState();
+          renderQadaTracker();
+          showToast('تمت إضافة يوم إلى سجل القضاء ✓', 'success');
+          break;
+        }
+        case 'toggle-qada-item': {
+          const id = target.dataset.id;
+          const item = (state.qadaList || []).find(x => x.id === id);
+          if (item) {
+            item.done = !item.done;
+            feedbackTap(item.done ? 700 : 420, 16);
+            saveState();
+            renderQadaTracker();
+            if (item.done) showToast('تقبّل الله صيامك ✓', 'success');
+          }
+          break;
+        }
+        case 'delete-qada-item': {
+          const id = target.dataset.id;
+          state.qadaList = (state.qadaList || []).filter(x => x.id !== id);
+          saveState();
+          renderQadaTracker();
+          break;
+        }
+        case 'open-mood-modal':
+          openMoodModal(target.dataset.mood);
+          break;
+        case 'select-mood': {
+          const m = target.dataset.mood;
+          state.activeMood = (state.activeMood === m) ? null : m;
+          saveState();
+          renderDuasSub();
+          break;
+        }
+        case 'toggle-fav-dua': {
+          const id = target.dataset.id;
+          if (!Array.isArray(state.favDuas)) state.favDuas = [];
+          const idx = state.favDuas.indexOf(id);
+          if (idx >= 0) {
+            state.favDuas.splice(idx, 1);
+            showToast('أُزيل من المفضلة');
+          } else {
+            state.favDuas.push(id);
+            feedbackTap(660, 14);
+            showToast('حُفظ في المفضلة ♥', 'success');
+          }
+          saveState();
+          if (state.activeTab === 'dhikr' && state.dhikrView === 'duas') renderDuasSub();
+          const dm = document.getElementById('duas-modal');
+          if (dm && dm.classList.contains('open')) {
+            if (dm.dataset.mode === 'mood') openMoodModal(dm.dataset.key);
+            else openDuasModal(dm.dataset.key);
+          }
+          break;
+        }
+        case 'copy-dua-id': {
+          const item = getAllDuasFlat().find(d => d.id === target.dataset.id);
+          if (item) {
+            const full = `${item.text}${item.ref ? ' — ' + item.ref : ''}`;
+            if (navigator.clipboard) navigator.clipboard.writeText(full).then(() => showToast('تم نسخ الدعاء ✓', 'success')).catch(() => showToast('تم تجهيز الدعاء'));
+            else showToast('تم تجهيز الدعاء');
+          }
+          break;
+        }
+        case 'toggle-wakelock':
+          state.wakeLockEnabled = !state.wakeLockEnabled;
+          saveState();
+          renderSettingsUI();
+          syncWakeLock();
+          break;
+        case 'ob-next': {
+          const step = target.dataset.step || '1';
+          document.querySelectorAll('#onboarding-modal .onboard-step').forEach(el => {
+            el.classList.toggle('active', el.dataset.obStep === step);
+          });
+          document.querySelectorAll('#onboarding-modal .onboard-dot').forEach(el => {
+            el.classList.toggle('active', el.dataset.obDot === step);
+          });
+          break;
+        }
+        case 'ob-set-khatma': {
+          const v = parseInt(target.dataset.val, 10) || 1;
+          state.khatmaTarget = v;
+          saveState();
+          document.querySelectorAll('#ob-khatma-bar .khatma-plan-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.val, 10) === v));
+          break;
+        }
+        case 'ob-set-mode': {
+          const m = target.dataset.mode === 'shaban' ? 'shaban' : 'ramadan';
+          state.plannerMode = m;
+          saveState();
+          document.querySelectorAll('#ob-mode-bar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+          break;
+        }
+        case 'ob-finish':
+          state.onboardingDone = true;
+          saveState();
+          document.getElementById('onboarding-modal')?.classList.remove('open');
+          renderHeaderAndHeroStatic();
+          renderActiveTab();
+          loadPrayerTimings();
+          break;
+        case 'trigger-install':
+          if (window._deferredInstallPrompt) {
+            window._deferredInstallPrompt.prompt();
+            window._deferredInstallPrompt.userChoice.then(() => {
+              window._deferredInstallPrompt = null;
+              document.getElementById('install-banner')?.classList.remove('show');
+            });
+          } else {
+            showToast('في Safari: اضغط زر المشاركة (↑) ثم «إضافة إلى الشاشة الرئيسية»', 'info');
+          }
+          break;
+        case 'dismiss-install':
+          state.installDismissed = true;
+          saveState();
+          document.getElementById('install-banner')?.classList.remove('show');
+          break;
+        case 'apply-sw-update':
+          if (window._waitingSW) {
+            window._waitingSW.postMessage({ type: 'SKIP_WAITING' });
+          } else {
+            window.location.reload();
+          }
           break;
         case 'close-duas-modal':
           closeDuasModal();
@@ -3630,6 +4898,7 @@
           renderTasbihSub();
           break;
         case 'select-dua-cat':
+          state.activeMood = null;
           state.activeDuaCat = target.dataset.cat;
           saveState();
           renderDuasSub();
@@ -3861,6 +5130,61 @@
       }, { passive: true });
     })();
 
+    // V7 Input Listeners (City Search, Dua Search, Onboarding City, Escape Key)
+    document.getElementById('city-search-input')?.addEventListener('input', (e) => {
+      renderCityPickerGrid(e.target.value);
+    });
+    document.getElementById('dua-search-input')?.addEventListener('input', (e) => {
+      state.duaSearch = e.target.value;
+      renderDuasSub();
+    });
+    document.getElementById('ob-city-select')?.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === 'gps') { handleAction('detect-gps', e.target); return; }
+      state.city = val;
+      if (CITIES[val]) state.currency = CITIES[val].currency;
+      saveState();
+      todayTimings = getFallbackTimings();
+      renderHeaderAndHeroStatic();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSettings();
+        closeDuasModal();
+        closeCityModal();
+      }
+    });
+
+    // Smart Install Prompt (Android Chrome + iOS Safari)
+    window._deferredInstallPrompt = null;
+    const isStandaloneNow = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      window._deferredInstallPrompt = e;
+      if (!state.installDismissed && !isStandaloneNow) {
+        document.getElementById('install-banner')?.classList.add('show');
+      }
+    });
+    if (isIOS && !isStandaloneNow && !state.installDismissed) {
+      const sub = document.getElementById('install-banner-sub');
+      const btn = document.getElementById('btn-install-pwa');
+      if (sub) sub.textContent = 'في Safari اضغط المشاركة (↑) ثم «إضافة إلى الشاشة الرئيسية»';
+      if (btn) btn.textContent = 'الطريقة';
+      document.getElementById('install-banner')?.classList.add('show');
+    }
+
+    // Handle Manifest Shortcuts (?tab=dhikr | khatma | sadaqah | month)
+    (function applyUrlTabShortcut() {
+      try {
+        const t = new URLSearchParams(window.location.search).get('tab');
+        if (t && ['today', 'khatma', 'dhikr', 'sadaqah', 'month'].includes(t)) {
+          state.activeTab = t;
+          saveState();
+        }
+      } catch (e) {}
+    })();
+
     // ===================== BOOTSTRAP =====================
     applyTheme();
     renderHeaderAndHeroStatic();
@@ -3869,10 +5193,37 @@
     setInterval(tickClockOnly, 1000);
     loadPrayerTimings();
 
-    // Register Service Worker for Offline & Auto Updates
+    // First-time Onboarding Sheet
+    if (!state.onboardingDone) {
+      populateCitySelect(document.getElementById('ob-city-select'));
+      document.querySelectorAll('#ob-mode-bar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.plannerMode));
+      document.getElementById('onboarding-modal')?.classList.add('open');
+    }
+
+    // Register Service Worker for Offline & In-App Update Notification
+    window._waitingSW = null;
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          if (reg.waiting) {
+            window._waitingSW = reg.waiting;
+            document.getElementById('update-banner')?.classList.add('show');
+          }
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                window._waitingSW = nw;
+                document.getElementById('update-banner')?.classList.add('show');
+              }
+            });
+          });
+        }).catch(() => {});
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshing) { refreshing = true; window.location.reload(); }
+        });
       });
     }
   </script>

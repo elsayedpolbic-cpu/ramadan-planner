@@ -1,6 +1,6 @@
-// مخطط رمضان PWA — الإصدار السادس (الهوية الزمردية الأندلسية + التفاعلات المطوّرة) (أداء فائق + واجهة هادئة نهارية/ليلية)
-// تم تحديث رقم الإصدار لحذف الكاش القديم تلقائياً فور الرفع على GitHub Pages
-const CACHE_VERSION = 'v6.0.0';
+// مخطط رمضان الذكي PWA — الإصدار السابع (v7.0.0)
+// يحذف الكاش القديم تلقائياً فور التحديث ويدعم تنبيه التحديث داخل التطبيق
+const CACHE_VERSION = 'v7.0.0';
 const CACHE_NAME = `ramadan-planner-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
@@ -16,8 +16,13 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {

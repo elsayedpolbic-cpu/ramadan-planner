@@ -1,12 +1,17 @@
 {
+  "id": "./index.html",
   "name": "مخطط رمضان الذكي",
   "short_name": "مخطط رمضان",
-  "description": "مخطط رمضان بتصميم أندلسي زمردي وذهبي وأداء فائق: مواقيت الصلاة أوفلاين، القفل الزمني، وضع شعبان، المصحف التفاعلي، الأذكار والسبحة، وحصالة الصدقة.",
+  "description": "مخطط رمضان الذكي (v7) — تطبيق ويب تقدمي بتصميم أندلسي زمردي هادئ: تحديد المدينة أوفلاين وGPS، قوس النهار، بطاقة التركيز الآن، وضع العذر وقضاء الصيام، أدعية حسب الشعور، المصحف التفاعلي، والسبحة.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#064E3B",
   "theme_color": "#064E3B",
@@ -14,6 +19,47 @@
     "lifestyle",
     "productivity",
     "utilities"
+  ],
+  "shortcuts": [
+    {
+      "name": "الأذكار والسبحة",
+      "short_name": "الذكر",
+      "description": "فتح أذكار مختصر النصيحة والسبحة مباشرة",
+      "url": "./index.html?tab=dhikr",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "متابعة الختمة",
+      "short_name": "الختمة",
+      "description": "فتح المصحف التفاعلي وورد القرآن اليومي",
+      "url": "./index.html?tab=khatma",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "حصالة الصدقة",
+      "short_name": "الصدقة",
+      "description": "تسجيل صدقة اليوم وتحدي الخير",
+      "url": "./index.html?tab=sadaqah",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ],
   "icons": [
     {
